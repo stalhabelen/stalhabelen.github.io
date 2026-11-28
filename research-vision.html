@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css?v=20261121-robot-data"/>
-<link rel="stylesheet" href="vision.css?v=20261129b"/>
+<link rel="stylesheet" href="vision.css?v=20261129c"/>
 <script src="site.js?v=20261018-sidebar" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
 <script src="vision.js?v=20261129" defer></script>
@@ -80,18 +80,31 @@
   <section class="v-sec" aria-labelledby="q-h">
     <h2 class="section-label" id="q-h">Three questions</h2>
 
-    <article class="v-q">
+    <article class="v-q v-q-wide">
       <div class="v-q-text">
         <p class="v-q-n">Question 1</p>
         <h3>Can a model learn how the whole hand moves?</h3>
-        <p>Contact tells us where the hand touches an object, not how it got there. Fingers do not move independently: a few coordinated patterns explain most of a grasp. I want to train a model on large-scale human hand data that predicts this coordination for the whole hand, over time.</p>
+        <p>Contact tells us where the hand touches an object, not how it got there. Fingers do not move independently: a few coordinated patterns explain most of a grasp. I want to train a model on many human hands holding many objects, from a fingertip pinch to a whole-hand grasp, that predicts this coordination for the whole hand, over time, and for hands of different shapes.</p>
       </div>
-      <figure class="v-fig v-q-fig">
-        <div class="v-clips">
-          <div class="v-clip"><video muted loop playsinline autoplay preload="metadata" poster="assets/vision/human_rubic.jpg" src="assets/vision/human_rubic.mp4" aria-label="A tracked human hand reaches for a Rubik's cube and closes around it."></video><span>reach, then close</span></div>
-          <div class="v-clip"><video muted loop playsinline autoplay preload="metadata" poster="assets/vision/human_bowl.jpg" src="assets/vision/human_bowl.mp4" aria-label="A tracked human hand lifts a bowl and turns it over."></video><span>lift, then turn</span></div>
+      <figure class="v-fig v-spec">
+        <video muted loop playsinline autoplay preload="metadata" poster="assets/vision/human_spectrum.jpg" src="assets/vision/human_spectrum.mp4" aria-label="Forty real recordings of a human hand holding everyday objects, from a fingertip pinch on a small remote to a wide grasp on a roll of tape, ordered left to right and top to bottom by grasp aperture."></video>
+        <div class="v-spec-scale" aria-hidden="true"><span>pinch · 15 mm</span><i></i><span>grasp aperture, thumb tip to index tip</span><i></i><span>130 mm · whole hand</span></div>
+        <figcaption>Forty real recordings of a human hand on 22 everyday objects, each a 2 s loop around the moment it holds the object most, ordered by how far apart the thumb and index tips are. The colour band under each places it on that spectrum.</figcaption>
+      </figure>
+      <figure class="v-fig v-flow">
+        <div class="v-flow-row">
+          <div class="v-flow-in">
+            <div class="v-flow-card"><p class="v-flow-h">Human motion</p><img src="assets/vision/human_spectrum_small.jpg" alt="The forty recordings, small." width="960" height="288" loading="lazy"><p class="v-flow-s">how hands move, across grasps</p></div>
+            <div class="v-flow-card"><p class="v-flow-h">Human morphology</p><img src="assets/vision/human_shapes.jpg" alt="Eight human hands of different size and proportion, from 218 mm to 170 mm, the recorded hand first." width="1600" height="360" loading="lazy"><p class="v-flow-s">how hands differ, from MANO's shape space; the recorded hand in amber</p></div>
+          </div>
+          <div class="v-flow-arrow" aria-hidden="true">→</div>
+          <div class="v-flow-model"><p class="v-flow-h">A model of hand motion</p><ul><li><b>in</b> the object's path, the contacts, the hand's shape</li><li><b>out</b> how every finger moves, over time</li></ul></div>
+          <div class="v-flow-arrow" aria-hidden="true">→</div>
+          <div class="v-flow-out"><p class="v-flow-h">Any robot hand</p>
+            <div class="v-flow-hands"><figure><img src="assets/vision/robot_wuji.jpg" alt="Wuji 1" width="328" height="253" loading="lazy"><figcaption>Wuji 1</figcaption></figure><figure><img src="assets/vision/robot_wuji2.jpg" alt="Wuji 2.2" width="328" height="253" loading="lazy"><figcaption>Wuji 2.2</figcaption></figure><figure><img src="assets/vision/robot_ruka.jpg" alt="Ruka" width="328" height="253" loading="lazy"><figcaption>Ruka</figcaption></figure><figure><img src="assets/vision/robot_inspire.jpg" alt="Inspire" width="328" height="253" loading="lazy"><figcaption>Inspire</figcaption></figure></div>
+            <p class="v-flow-s">the same motion, fitted to each hand's morphology</p></div>
         </div>
-        <figcaption>Tracked human hands from everyday recordings. The fingers shape to the object before they touch it, and move together while they hold it. That coordination is what I want to learn.</figcaption>
+        <figcaption>How the pieces fit: human motion says how a hand coordinates its fingers on an object; human morphology says how that motion changes with the hand's shape. A model trained on both should carry the motion to robot hands, which are just more shapes on the same axis.</figcaption>
       </figure>
     </article>
 

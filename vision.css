@@ -117,3 +117,27 @@
 .v-ot-cell span em{font-style:normal;color:var(--warm);font-weight:600}
 .v-ot-new i{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);font-style:normal;font-family:Georgia,serif;font-size:64px;color:var(--warm);width:120px;height:90px;border:1.5px dashed var(--rule);border-radius:12px;display:grid;place-items:center}
 @media(max-width:640px){.v-ot-stage{aspect-ratio:1.07}.v-ot-cell b{font-size:14px}.v-ot-cell span{display:none}.v-ot-new i{width:70px;height:56px;font-size:38px;top:60%}.v-ot-hint{display:none}}
+
+/* ---- human spectrum and the flow diagram */
+.v-spec video{width:100%;aspect-ratio:1920/576;border-radius:10px;border:1px solid var(--rule);background:#f3efe7;display:block}
+.v-spec-scale{display:flex;align-items:center;gap:10px;margin-top:8px;font-family:var(--mono);font-size:10.5px;color:var(--ink3)}
+.v-spec-scale i{flex:1;height:5px;border-radius:3px;background:linear-gradient(90deg,#4a66c9,#3fc3c9,#4cc76a,#c9c44a,#d2452a)}
+.v-spec-scale span:nth-child(3){color:var(--ink2)}
+.v-flow{margin-top:28px}
+.v-flow-row{display:grid;grid-template-columns:minmax(0,1.25fr) 22px minmax(0,.8fr) 22px minmax(0,1.1fr);gap:10px;align-items:center}
+.v-flow-in{display:grid;gap:10px}
+.v-flow-card,.v-flow-model,.v-flow-out{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:10px 12px}
+.v-flow-card img{width:100%;border-radius:6px;background:#f3efe7}
+.v-flow-h{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--warm);margin-bottom:6px}
+.v-flow-s{font-size:13px;line-height:1.4;color:var(--ink3);margin-top:6px}
+.v-flow-arrow{font-family:var(--mono);font-size:18px;color:var(--ink3);text-align:center}
+.v-flow-model{border-color:var(--warm);border-width:1.5px}
+.v-flow-model ul{list-style:none;display:grid;gap:8px}
+.v-flow-model li{font-size:14px;line-height:1.45;color:var(--ink2)}
+.v-flow-model b{font-family:var(--mono);font-size:10.5px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);margin-right:4px}
+.v-flow-hands{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.v-flow-hands figure{margin:0}
+.v-flow-hands img{width:100%;border-radius:6px;background:#f3efe7}
+.v-flow-hands figcaption{font-family:var(--mono);font-size:10px;color:var(--ink3);text-align:center;margin-top:2px}
+@media(max-width:860px){.v-flow-row{grid-template-columns:1fr}.v-flow-arrow{transform:rotate(90deg)}}
+.v-flow img{height:auto}
