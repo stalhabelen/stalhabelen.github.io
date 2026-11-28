@@ -49,26 +49,16 @@
   <!-- ============================================================ the idea -->
   <section class="v-sec" aria-labelledby="idea-h">
     <h2 class="section-label" id="idea-h">The idea</h2>
-    <p class="v-lead">To make a robot hand follow a human, today we search for its commands from scratch in every clip, by sampling around the human reference. I want that search to know how a human hand actually moves.</p>
-    <figure class="v-fig v-search">
-      <div class="v-panels">
-        <div class="v-panel" data-mode="rand">
-          <p class="v-panel-h"><span class="v-tag">today</span>Random samples around the reference</p>
-          <canvas aria-hidden="true"></canvas>
-        </div>
-        <div class="v-panel" data-mode="prior">
-          <p class="v-panel-h"><span class="v-tag v-tag-new">goal</span>Samples guided by a model of the hand</p>
-          <canvas aria-hidden="true"></canvas>
-        </div>
-      </div>
+    <p class="v-lead">To make a robot hand follow a human, today the retargeter searches for its commands from scratch in every clip, sampling candidates around the human reference. I want a model that has learned those commands: given where the object should go, it predicts the robot hand's commands along the way.</p>
+    <figure class="v-fig v-render">
+      <video muted loop playsinline autoplay preload="metadata" poster="assets/vision/w22_pour.jpg" src="assets/vision/w22_pour.mp4" aria-label="Two grey Wuji Hand 2.2 robot hands put an apple into a bowl and pour it out. Amber copies of the acting hand show the commands predicted 0.4 and 0.8 seconds ahead, along the apple's path."></video>
       <ul class="v-legend" aria-hidden="true">
-        <li><i class="k-ref"></i>human reference</li>
-        <li><i class="k-band"></i>object stays on its path</li>
-        <li><i class="k-smp"></i>candidate robot commands</li>
-        <li><i class="k-rob"></i>robot hand</li>
-        <li><i class="k-lost"></i>object lost</li>
+        <li><i class="k-rob2"></i>Wuji Hand 2.2, now</li>
+        <li><i class="k-cmd"></i>predicted commands, 0.4 s and 0.8 s ahead</li>
+        <li><i class="k-path"></i>the object's path ahead</li>
+        <li><i class="k-ref"></i>where it has been</li>
       </ul>
-      <figcaption>A schematic of the goal, not a result. Over a long chain like grasp, move, drop, random samples let small errors add up until the robot can no longer recover. A learned model of hand motion would put the samples where a hand would really go: fewer samples, and the grasp holds.</figcaption>
+      <figcaption>Rendered from a Foretargeting run on two Wuji Hand 2.2 hands. The amber hands are the commands the retargeter found by search; the model I want to build would predict them in one step from the object's path, along the whole task.</figcaption>
     </figure>
   </section>
 
@@ -95,13 +85,11 @@
       <div class="v-q-text">
         <p class="v-q-n">Question 2</p>
         <h3>How many fewer samples does a robot hand need?</h3>
-        <p>If this model guides the search instead of random sampling, the search starts close to how a hand would move. I want to measure how many fewer samples a new robot hand needs to keep its grasp through a long task, and whether the search still recovers when the reference is wrong.</p>
+        <p>If the model predicts the commands, the search no longer starts from random samples. It starts from the prediction and only corrects it. I want to measure how many fewer samples a robot hand needs to keep its grasp through a long task, and whether it still recovers when the reference is wrong.</p>
       </div>
       <figure class="v-fig v-q-fig">
-        <div class="v-panel v-cost">
-          <canvas aria-hidden="true"></canvas>
-        </div>
-        <figcaption>The question as a plot: success against the number of samples, for random and guided search. The curves are a hypothesis to test.</figcaption>
+        <video class="v-q-vid" muted loop playsinline autoplay preload="metadata" poster="assets/vision/w22_grasp.jpg" src="assets/vision/w22_grasp.mp4" aria-label="Close up: a grey Wuji Hand 2.2 closes on an apple and carries it to a bowl, its predicted commands in amber ahead of it."></video>
+        <figcaption>The grasp, close up. Each amber hand is a command the search had to find with many samples; a learned model would start from it.</figcaption>
       </figure>
     </article>
 

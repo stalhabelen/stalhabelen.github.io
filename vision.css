@@ -80,3 +80,10 @@
   .v-panels{grid-template-columns:1fr}
   .v-q h3{font-size:20px}
 }
+
+/* ---- rendered videos */
+.v-render video,.v-q-vid{width:100%;aspect-ratio:1280/800;object-fit:cover;border-radius:10px;border:1px solid var(--rule);background:#f3efe7}
+.v-legend .k-rob2{width:14px;height:14px;border-radius:4px;background:#8a919b}
+.v-legend .k-cmd{width:14px;height:14px;border-radius:4px;background:#e0952a;opacity:.55}
+.v-legend .k-path{border-top:3px solid #e0952a;height:0}
+.v-legend .k-ref{border-top:2px solid #9aa3ad;height:0}
