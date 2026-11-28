@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="description" content="Research direction of Suleyman Talha Belen: learn how the human hand moves, and use it to guide robot hands of any shape toward physically valid interaction."/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Suleyman Talha Belen | Research direction</title>
+<link rel="icon" href="favicon.png" type="image/png"/>
+<link rel="apple-touch-icon" href="favicon.png"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=20261121-robot-data"/>
+<link rel="stylesheet" href="vision.css?v=20261129"/>
+<script src="site.js?v=20261018-sidebar" defer></script>
+<script src="vision.js?v=20261129" defer></script>
+</head>
+<body class="vision-page">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="wrapper">
+  <header class="site-header">
+  <div class="topbar">
+    <a class="brand" href="index.html">S. T. Belen<span aria-hidden="true">.</span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="projects.html">projects</a>
+      <a class="nav-cv" href="CV_Suleyman_Talha_Belen.pdf" target="_blank" rel="noreferrer" aria-label="Open CV as PDF">CV <span aria-hidden="true">↗</span></a>
+      <details class="nav-more is-current">
+        <summary aria-controls="more-links">more <span aria-hidden="true">▾</span></summary>
+        <div class="nav-more-links" id="more-links">
+          <a href="index.html#about">about</a>
+          <a href="research-vision.html" aria-current="page">research direction</a>
+          <a href="ideas.html">ideas</a>
+          <a href="recommendations.html">recommendations</a>
+        </div>
+      </details>
+      <button class="theme-btn" type="button" id="themeBtn" aria-label="Switch to dark theme" aria-pressed="false">◐</button>
+    </nav>
+  </div>
+    <div class="v-heading">
+      <p class="eyebrow">Research direction · PhD</p>
+      <h1>From human motion to robot&nbsp;dexterity.</h1>
+      <p class="tagline">Robot policies already learn a task's rough actions from human demonstrations. What they lack is physically valid interaction with objects. In my PhD I want to learn how the human hand moves, and use that to guide robot hands of any shape.</p>
+    </div>
+  </header>
+
+  <main id="main">
+
+  <!-- ============================================================ the idea -->
+  <section class="v-sec" aria-labelledby="idea-h">
+    <h2 class="section-label" id="idea-h">The idea</h2>
+    <p class="v-lead">To make a robot hand follow a human, today we search for its commands from scratch in every clip, by sampling around the human reference. I want that search to know how a human hand actually moves.</p>
+    <figure class="v-fig v-search">
+      <div class="v-panels">
+        <div class="v-panel" data-mode="rand">
+          <p class="v-panel-h"><span class="v-tag">today</span>Random samples around the reference</p>
+          <canvas aria-hidden="true"></canvas>
+        </div>
+        <div class="v-panel" data-mode="prior">
+          <p class="v-panel-h"><span class="v-tag v-tag-new">goal</span>Samples guided by a model of the hand</p>
+          <canvas aria-hidden="true"></canvas>
+        </div>
+      </div>
+      <ul class="v-legend" aria-hidden="true">
+        <li><i class="k-ref"></i>human reference</li>
+        <li><i class="k-band"></i>object stays on its path</li>
+        <li><i class="k-smp"></i>candidate robot commands</li>
+        <li><i class="k-rob"></i>robot hand</li>
+        <li><i class="k-lost"></i>object lost</li>
+      </ul>
+      <figcaption>A schematic of the goal, not a result. Over a long chain like grasp, move, drop, random samples let small errors add up until the robot can no longer recover. A learned model of hand motion would put the samples where a hand would really go: fewer samples, and the grasp holds.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============================================================ questions -->
+  <section class="v-sec" aria-labelledby="q-h">
+    <h2 class="section-label" id="q-h">Three questions</h2>
+
+    <article class="v-q">
+      <div class="v-q-text">
+        <p class="v-q-n">Question 1</p>
+        <h3>Can a model learn how the whole hand moves?</h3>
+        <p>Contact tells us where the hand touches an object, not how it got there. Fingers do not move independently: a few coordinated patterns explain most of a grasp. I want to train a model on large-scale human hand data that predicts this coordination for the whole hand, over time.</p>
+      </div>
+      <figure class="v-fig v-q-fig">
+        <div class="v-clips">
+          <div class="v-clip"><video muted loop playsinline autoplay preload="metadata" poster="assets/vision/human_rubic.jpg" src="assets/vision/human_rubic.mp4" aria-label="A tracked human hand reaches for a Rubik's cube and closes around it."></video><span>reach, then close</span></div>
+          <div class="v-clip"><video muted loop playsinline autoplay preload="metadata" poster="assets/vision/human_bowl.jpg" src="assets/vision/human_bowl.mp4" aria-label="A tracked human hand lifts a bowl and turns it over."></video><span>lift, then turn</span></div>
+        </div>
+        <figcaption>Tracked human hands from everyday recordings. The fingers shape to the object before they touch it, and move together while they hold it. That coordination is what I want to learn.</figcaption>
+      </figure>
+    </article>
+
+    <article class="v-q">
+      <div class="v-q-text">
+        <p class="v-q-n">Question 2</p>
+        <h3>How many fewer samples does a robot hand need?</h3>
+        <p>If this model guides the search instead of random sampling, the search starts close to how a hand would move. I want to measure how many fewer samples a new robot hand needs to keep its grasp through a long task, and whether the search still recovers when the reference is wrong.</p>
+      </div>
+      <figure class="v-fig v-q-fig">
+        <div class="v-panel v-cost">
+          <canvas aria-hidden="true"></canvas>
+        </div>
+        <figcaption>The question as a plot: success against the number of samples, for random and guided search. The curves are a hypothesis to test.</figcaption>
+      </figure>
+    </article>
+
+    <article class="v-q v-q-wide">
+      <div class="v-q-text">
+        <p class="v-q-n">Question 3</p>
+        <h3>How should the motion change for a different hand?</h3>
+        <p>Robot hands have their own finger lengths, joints, and palms, so a human motion has to change to suit each one. Learning how it should change also tells us something back: what makes a hand easy to teach from human data, and how future robot hands should be built.</p>
+      </div>
+      <figure class="v-fig v-strip">
+        <div class="v-strip-row">
+          <div class="v-strip-scroll">
+            <div class="v-strip-in">
+              <video id="handsVid" muted loop playsinline autoplay preload="metadata" poster="assets/vision/hands_mustard.jpg" src="assets/vision/hands_mustard.mp4" aria-label="One human motion and the same motion retargeted onto Wuji 1, Wuji 2.2, Ruka and Inspire robot hands, in physics."></video>
+              <ol class="v-strip-lab" aria-hidden="true"><li class="src">human</li><li>Wuji 1</li><li>Wuji 2.2</li><li>Ruka</li><li>Inspire</li></ol>
+            </div>
+          </div>
+          <div class="v-next-card"><div class="v-next" aria-hidden="true"><span>?</span></div><p>a future hand</p></div>
+        </div>
+        <div class="v-pick" role="group" aria-label="Object">
+          <button type="button" aria-pressed="true" data-v="mustard">bottle</button><button type="button" data-v="drill">drill</button><button type="button" data-v="dumbbell">dumbbell</button><button type="button" data-v="rubic">Rubik's cube</button><button type="button" data-v="bowl">bowl</button><button type="button" data-v="remote">remote</button>
+        </div>
+        <figcaption>One recorded human motion, retargeted onto four robot hands in physics. Each hand needs a different version of the same motion.</figcaption>
+      </figure>
+    </article>
+  </section>
+
+  <!-- ============================================================ plan -->
+  <section class="v-sec" aria-labelledby="plan-h">
+    <h2 class="section-label" id="plan-h">The plan</h2>
+    <ol class="v-plan">
+      <li>
+        <p class="v-plan-n">Step 1</p>
+        <h3>Collect hand motion that obeys physics</h3>
+        <p>Large-scale human hand data, from motion capture and from ordinary videos made physical: the hand and the object corrected until they agree with each other, with physics, and with the camera.</p>
+      </li>
+      <li>
+        <p class="v-plan-n">Step 2</p>
+        <h3>Learn a model of hand motion</h3>
+        <p>A model that predicts how the whole hand moves to reach and keep its contacts, extending a contact model that already predicts where the hand touches the object.</p>
+      </li>
+      <li>
+        <p class="v-plan-n">Step 3</p>
+        <h3>Use it to guide robot hands</h3>
+        <p>Replace random sampling in retargeting and control with this model, measure the samples saved and the grasps kept, and test it on robot hands of different shapes, in simulation and on real hardware.</p>
+      </li>
+    </ol>
+    <p class="v-built">Where I start from: a retargeter that carries human contacts onto robot hands with optimal transport (<a href="https://foretargeting.github.io" target="_blank" rel="noreferrer">Foretargeting</a>, NYU CILVR), and a pipeline at Bilkent LiRA Lab that turns single RGB videos into physically valid hand–object motion.</p>
+    <p class="v-goal">My goal is robots that learn from how humans move and understand the physics behind it: learning and optimization together, so human motion becomes robot dexterity.</p>
+  </section>
+
+  </main>
+  <footer>
+    <div class="f-left">© 2026 Suleyman Talha Belen</div>
+    <nav class="footer-links" aria-label="Footer navigation"><a href="index.html#contact">Contact</a><a href="#">Back to top ↑</a></nav>
+  </footer>
+</div>
+
+</body>
+</html>
