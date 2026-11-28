@@ -55,22 +55,20 @@
     <figure class="v-fig v-ot" id="otDemo">
       <div class="v-ot-stage">
         <canvas aria-label="A recorded human hand holds an AirPods case; its contacts turn red. A robot hand starts at its IK pose in blue and slides along the case onto its own pose on those contacts. Pick a hand, drag to turn."></canvas>
-        <div class="v-ot-lab"><b data-name>Wuji 2.2</b><span data-sub>loading…</span></div>
-        <div class="v-ot-hint">drag to turn · pinch to zoom</div>
+        <div class="v-ot-grid" aria-hidden="true"></div>
         <noscript><img src="assets/vision/hands_ot.jpg" alt="The human hand and four robot hands on the same contacts."></noscript>
       </div>
       <div class="v-ot-bar">
-        <div class="v-pick v-ot-pick" role="group" aria-label="Hand">
-          <button type="button" data-h="human" aria-pressed="false">Human</button><button type="button" data-h="wuji" aria-pressed="false">Wuji 1</button><button type="button" data-h="wuji2" aria-pressed="true">Wuji 2.2</button><button type="button" data-h="ruka" aria-pressed="false">Ruka</button><button type="button" data-h="inspire" aria-pressed="false">Inspire</button>
-        </div>
+
         <label class="v-ot-human"><input type="checkbox" checked> the person's hand</label>
+        <span class="v-ot-hint">drag any panel to turn them all · pinch to zoom</span>
       </div>
       <div class="v-ot-time">
         <button type="button" class="v-ot-play" aria-label="Play or pause">❚❚</button>
         <div class="v-ot-track"><input type="range" min="0" max="1000" value="0" aria-label="Time">
           <ol aria-hidden="true"><li style="left:0%">contacts</li><li style="left:17.8%">IK</li><li style="left:28.9%">slide</li><li style="left:100%">on the contacts</li></ol></div>
       </div>
-      <figcaption>A real recording, an AirPods case held in the fingers. The person's contacts turn red; each robot hand starts at its IK pose (blue) and slides along the case onto its own pose on those contacts, the way optimal transport carries them today. The poses are where our retargeter's commands settle each hand in physics. The goal is a model that predicts this pose for any hand, including one it has never seen.</figcaption>
+      <figcaption>A real recording, an AirPods case held in the fingers. The person's contacts turn red; each of four robot hands starts at its IK pose (blue) and slides along the case onto its own pose on those contacts, the way optimal transport carries them today. The poses are where our retargeter's commands settle each hand in physics. The goal is a model that predicts this pose for any hand, including one it has never seen.</figcaption>
     </figure>
     <figure class="v-fig v-render v-fingers">
       <video muted loop playsinline autoplay preload="metadata" poster="assets/vision/w22_real_fingers.jpg" src="assets/vision/w22_real_fingers.mp4" aria-label="One moment of the lift, held still: the camera closes in on each joint of each finger of the right Wuji Hand 2.2, thumb to pinky. A table lists each finger's four joint commands now and 0.4 seconds ahead; the finger as commanded ahead is drawn in amber."></video>

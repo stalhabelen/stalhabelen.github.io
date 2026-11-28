@@ -8,7 +8,7 @@
   const root0 = document.getElementById("otDemo");
   if (!root0 || !window.THREE) return;
   const T = THREE, canvas = root0.querySelector("canvas"), stage = root0.querySelector(".v-ot-stage");
-  const labName = root0.querySelector("[data-name]"), labSub = root0.querySelector("[data-sub]");
+  const gridEl = root0.querySelector(".v-ot-grid");
   const slider = root0.querySelector("input[type=range]"), playBtn = root0.querySelector(".v-ot-play"), humanBox = root0.querySelector("input[type=checkbox]");
   const NAMES = { human: "Human", wuji: "Wuji 1", wuji2: "Wuji 2.2", ruka: "Ruka", inspire: "Inspire" };
   const COLOR = { wuji: 0x7d8590, wuji2: 0x9aa1ab, ruka: 0x3d4148, inspire: 0xe4e2dc };
@@ -32,7 +32,7 @@
 
   let S = null;            // the shared scene: object, print, human
   const H = {};            // per robot hand: meshes and poses
-  let hand = "wuji2", t = 0, playing = !reduce, yaw = 0, pitch = 0, zoom = 1, last = performance.now(), visible = false, dirty = true;
+  let t = 0, playing = !reduce, yaw = 0, pitch = 0, zoom = 1, last = performance.now(), visible = false, dirty = true;
 
   function buildShared([m0, b0]) {
     const L0 = m0.layout, oi = m0.body.indexOf("object"), om = m0.mesh[oi];
@@ -53,7 +53,7 @@
     ground.position.z = Math.min(bb.min.z, bo.min.z) - 0.02; ground.receiveShadow = true; root.add(ground);
     const pc = new T.Vector3(); { let sw = 0; const a = og.attributes.position.array; for (let i = 0; i < n; i++) if (HP[i] > 0.3) { pc.x += a[i * 3] * HP[i]; pc.y += a[i * 3 + 1] * HP[i]; pc.z += a[i * 3 + 2] * HP[i]; sw += HP[i]; } pc.multiplyScalar(1 / sw).applyMatrix4(Orec); }
     const look = pc.clone().lerp(bb.getCenter(new T.Vector3()), 0.25);
-    S = { og, Orec, OrecInv: Orec.clone().invert(), setPrint, human, skin, look: toThree(look) };
+    S = { og, obj, Orec, OrecInv: Orec.clone().invert(), setPrint, human, skin, look: toThree(look) };
   }
   function buildHand(name, [mh, bh]) {
     const L = mh.layout, oi = mh.body.indexOf("object");
@@ -76,51 +76,64 @@
     const snap = pw => { const l = pw.clone().applyMatrix4(S.OrecInv); let bi = 0, bd = 1e9; for (let i = 0; i < ovL.length; i += 3) { const dx = ovL[i] - l.x, dy = ovL[i + 1] - l.y, dz = ovL[i + 2] - l.z, dd = dx * dx + dy * dy + dz * dz; if (dd < bd) { bd = dd; bi = i; } } return new T.Vector3(ovL[bi], ovL[bi + 1], ovL[bi + 2]).applyMatrix4(S.Orec); };
     const ctr = (q, p, qq) => geos[mh.mesh[ks[q]]].boundingSphere.center.clone().applyQuaternion(qq).add(p);
     const trails = tips.map(q => { const pts = []; for (let i = 0; i <= 24; i++) { const e = i / 24; pts.push(snap(ctr(q, PA[q].p.clone().lerp(PB[q].p, e), PA[q].q.clone().slerp(PB[q].q, e)))); } return pts; });
-    H[name] = { robot, ghost, PA, PB, trails, robotMat };
+    H[name] = { robot, ghost, PA, PB, trails, robotMat, extra: [] };
   }
   const GREEN = new T.MeshBasicMaterial({ color: lin(0x2fa36b), depthTest: false, transparent: true }), DOT = new T.MeshBasicMaterial({ color: lin(0xd9851a), depthTest: false, transparent: true });
   let extra = [];
+  const PANELS = ["human", "wuji", "wuji2", "ruka", "inspire", "new"];
+  const cells = PANELS.map(h => { const c = document.createElement("div"); c.className = "v-ot-cell" + (h === "new" ? " v-ot-new" : "");
+    c.innerHTML = h === "new" ? `<b>A new hand</b><span>same contacts, never trained on</span><i>?</i>` : `<b>${NAMES[h]}</b><span></span>`; gridEl.appendChild(c); return c; });
+  function handState(name, on) {
+    const h = H[name]; if (!h) return;
+    const e = ease((t - 2.6) / 4.0), vis = on && t >= 1.6;
+    h.robot.forEach((m, q) => { m.visible = vis; if (vis) { m.position.copy(h.PA[q].p).lerp(h.PB[q].p, e); m.quaternion.copy(h.PA[q].q).slerp(h.PB[q].q, e); } });
+    h.ghost.forEach((m, q) => { m.visible = on && t > 2.6; if (m.visible) { m.position.copy(h.PA[q].p); m.quaternion.copy(h.PA[q].q); } });
+    h.extra.forEach(x => { x.visible = on; });
+  }
   function draw() {
     if (!S) return;
     extra.forEach(x => { root.remove(x); x.geometry.dispose(); }); extra = [];
-    const hum = hand === "human", showH = humanBox.checked;
+    const showH = humanBox.checked;
     S.setPrint(ease(Math.min(1, t / 1.4)));
-    S.skin.opacity = hum ? 1 : t < 1.6 ? 1 : Math.max(0, 1 - (t - 1.6) / 0.8);
-    S.human.visible = showH && S.skin.opacity > 0.01; if (!showH) S.skin.opacity = 0;
+    const fade = t < 1.6 ? 1 : Math.max(0, 1 - (t - 1.6) / 0.8);
     Object.entries(H).forEach(([name, h]) => {
-      const me = name === hand, e = ease((t - 2.6) / 4.0), on = me && t >= 1.6;
-      h.robot.forEach((m, q) => { m.visible = on; if (on) { m.position.copy(h.PA[q].p).lerp(h.PB[q].p, e); m.quaternion.copy(h.PA[q].q).slerp(h.PB[q].q, e); } });
-      h.ghost.forEach((m, q) => { m.visible = me && t > 2.6; if (m.visible) { m.position.copy(h.PA[q].p); m.quaternion.copy(h.PA[q].q); } });
-      if (!me) return;
+      h.extra = []; const e = ease((t - 2.6) / 4.0);
       h.robotMat.color.copy(lin(0x6f9bd1)).lerp(lin(COLOR[name]), ease((t - 2.6) / 2.5));
       if (t > 2.6) h.trails.forEach(pts => { const k = Math.max(1, Math.round(e * 24)), p = pts.slice(0, k + 1);
-        if (p.length > 1 && p[0].distanceTo(p[p.length - 1]) > 0.0015) { const x = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(p), 24, 0.0009, 6, false), GREEN); x.renderOrder = 12; root.add(x); extra.push(x); }
-        const d = new T.Mesh(new T.SphereGeometry(t > 6.6 ? 0.0024 : 0.0017, 14, 10), t > 6.6 ? DOT : GREEN); d.position.copy(p[p.length - 1]); d.renderOrder = 13; root.add(d); extra.push(d); });
+        if (p.length > 1 && p[0].distanceTo(p[p.length - 1]) > 0.0015) { const x = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(p), 24, 0.0009, 6, false), GREEN); x.renderOrder = 12; root.add(x); extra.push(x); h.extra.push(x); }
+        const d = new T.Mesh(new T.SphereGeometry(t > 6.6 ? 0.0024 : 0.0017, 14, 10), t > 6.6 ? DOT : GREEN); d.position.copy(p[p.length - 1]); d.renderOrder = 13; root.add(d); extra.push(d); h.extra.push(d); });
     });
-    labName.textContent = NAMES[hand];
-    labSub.innerHTML = hand === "human" ? (t < 1.6 ? "the recording" : "the person's contacts, in red")
-      : !H[hand] ? "loading…" : t < 1.6 ? "the person's contacts, in red" : t < 2.6 ? "the IK pose" : t < 6.6 ? "<b>predicted</b>: sliding onto the contacts" : "<b>predicted</b> pose, on the contacts";
-    // camera: the side that shows most of the print past the hand, turned by the reader's drag
-    const r = 0.36 * zoom, base = new T.Vector3(-0.855, 0.439, 0.275).normalize();
+    const sub = name => name === "human" ? (t < 1.6 ? "the recording" : "the person's contacts, in red")
+      : !H[name] ? "loading…" : t < 1.6 ? "the person's contacts" : t < 2.6 ? "the IK pose" : t < 6.6 ? "<em>predicted</em>: sliding onto them" : "<em>predicted</em> pose";
+    PANELS.forEach((p, i) => { const sp = cells[i].querySelector("span"); if (p !== "new") sp.innerHTML = sub(p); });
+    // one camera for every panel: the side that shows most of the print past the hand, turned by the reader's drag
+    const W = stage.clientWidth, Hh = stage.clientHeight, cols = W < 600 ? 2 : 3, rows = Math.ceil(PANELS.length / cols), pw = W / cols, ph = Hh / rows;
+    gridEl.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+    camera.aspect = pw / ph; camera.updateProjectionMatrix();
+    const r = 0.3 * zoom, base = new T.Vector3(-0.855, 0.439, 0.275).normalize();
     const d = base.clone().applyAxisAngle(new T.Vector3(0, 0, 1), yaw - 0.25 + 0.5 * (t / TOTAL) * (playing ? 1 : 0));
     const side = new T.Vector3(0, 0, 1).cross(d).normalize(); d.applyAxisAngle(side, pitch).normalize();
     camera.position.copy(S.look).add(toThree(d).multiplyScalar(r)); camera.lookAt(S.look);
     key.target.position.copy(S.look); key.position.copy(S.look).add(new T.Vector3(-0.3, 1.6, 0.45));
-    renderer.render(scene, camera);
+    renderer.setScissorTest(true); renderer.setClearColor(0x000000, 0); renderer.clear();
+    PANELS.forEach((p, i) => {
+      const cx = (i % cols) * pw, cy = Math.floor(i / cols) * ph, y = Hh - cy - ph;
+      renderer.setViewport(cx, y, pw, ph); renderer.setScissor(cx, y, pw, ph);
+      if (p === "new") return;
+      Object.keys(H).forEach(n => handState(n, n === p));
+      const hum = p === "human"; S.skin.opacity = hum ? 1 : fade; S.human.visible = showH && S.skin.opacity > 0.01;
+      S.obj.visible = true;
+      renderer.render(scene, camera);
+    });
+    renderer.setScissorTest(false);
   }
-  function size() { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); dirty = true; }
+  function size() { renderer.setSize(stage.clientWidth, stage.clientHeight, false); dirty = true; }
   function tick(now) {
     const dt = Math.min(0.1, (now - last) / 1000); last = now;
     if (playing && visible) { t += dt; if (t > TOTAL + 1.2) t = 0; slider.value = String(Math.round(Math.min(1, t / TOTAL) * 1000)); dirty = true; }
     if (dirty && visible) { draw(); dirty = false; }
     requestAnimationFrame(tick);
   }
-  function setHand(n) {
-    hand = n; root0.querySelectorAll(".v-ot-pick button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.h === n)));
-    if (n !== "human" && !H[n]) load(n).then(d => { buildHand(n, d); dirty = true; });
-    t = playing ? 0 : t; dirty = true;
-  }
-  root0.querySelectorAll(".v-ot-pick button").forEach(b => b.addEventListener("click", () => setHand(b.dataset.h)));
   slider.addEventListener("input", () => { t = (+slider.value / 1000) * TOTAL; playing = false; playBtn.setAttribute("aria-pressed", "false"); playBtn.textContent = "▶"; dirty = true; });
   playBtn.addEventListener("click", () => { playing = !playing; if (playing && t >= TOTAL) t = 0; playBtn.setAttribute("aria-pressed", String(playing)); playBtn.textContent = playing ? "❚❚" : "▶"; });
   humanBox.addEventListener("change", () => { dirty = true; });
@@ -135,6 +148,7 @@
   new ResizeObserver(size).observe(stage);
   new IntersectionObserver(es => { visible = es[0].isIntersecting; dirty = true; }, { threshold: 0.05 }).observe(stage);
   playBtn.textContent = playing ? "❚❚" : "▶"; playBtn.setAttribute("aria-pressed", String(playing));
-  load("wuji").then(d => { buildShared(d); return load(hand); }).then(d => { buildHand(hand, d); size(); root0.classList.add("ready"); dirty = true; requestAnimationFrame(tick); })
+  load("wuji").then(d => { buildShared(d); buildHand("wuji", d); size(); root0.classList.add("ready"); dirty = true; requestAnimationFrame(tick);
+      return Promise.all(["wuji2", "ruka", "inspire"].map(n => load(n).then(x => { buildHand(n, x); dirty = true; }))); })
     .catch(e => { console.error(e); root0.classList.add("no-gl"); });
 })();
