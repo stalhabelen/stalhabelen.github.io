@@ -11,11 +11,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css?v=20261121-robot-data"/>
-<link rel="stylesheet" href="vision.css?v=20261129q"/>
+<link rel="stylesheet" href="vision.css?v=20261129r"/>
 <script src="site.js?v=20261018-sidebar" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
 <script src="vision.js?v=20261129k" defer></script>
 <script src="vision-ot.js?v=20261129k" defer></script>
+<script src="vision-bounds.js?v=20261129b" defer></script>
 </head>
 <body class="vision-page">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -133,6 +134,15 @@
         <h3>How many fewer samples does a new robot hand need?</h3>
         <p>If this model guides the search instead of random sampling, the search starts from its prediction and only refines it. I want to measure how many fewer samples a new robot hand needs to move the object the way the human did, and whether we will still need a sampling-based optimizer at all. The answer could also tell us how to design future robot hands: what makes a hand easy to teach from human data.</p>
       </div>
+      <figure class="v-fig v-bd" id="bdDemo">
+        <div class="v-bd-card">
+          <canvas aria-label="Schematic. Two lanes over grasp, move and drop. Top: random samples around the human reference; with few samples the robot hand drifts off what it needs and loses the object. Bottom: a model draws bounds just ahead of the hand and the samples stay inside them; the hand keeps the object with far fewer samples."></canvas>
+          <div class="v-bd-ctl"><label for="bdN">samples per step</label><input id="bdN" type="range" min="0" max="8" step="1"><output class="v-bd-n" for="bdN">16</output><button type="button" class="v-bd-replay">replay</button></div>
+          <p class="v-bd-sum" aria-live="polite"></p>
+        </div>
+        <div class="v-bd-leg" aria-hidden="true"><span><i style="border-top-style:dashed;border-color:var(--ink3)"></i>human reference</span><span><i style="border-top-style:dotted;border-color:var(--hand)"></i>what this hand needs</span><span><i style="border-color:var(--warm)"></i>bounds the model draws</span><span><i style="border-color:var(--hand);border-top-width:3px"></i>robot hand</span></div>
+        <figcaption>A schematic, not a result. The robot hand's own command differs from the human reference because of its morphology. Random samples around the reference only find it with many samples per step; a model that draws bounds where this hand should go, just ahead of it, needs only a few. With one sample, the model's guess alone, the toy hand still drifts: whether a real search can be dropped entirely is part of the question.</figcaption>
+      </figure>
     </article>
   </section>
 

@@ -1,6 +1,6 @@
 /* Research direction page: the search illustration, the robot-hand strip, and the path (01 -> 02 -> 03). */
-.vision-page{--warm:#c9821c;--lost:#c2412d;--prior:#c9821c;--panel:#fffdf8;--panel2:#f3efe7}
-:root[data-theme="dark"] .vision-page{--warm:#e0a24a;--lost:#e07a63;--prior:#e0a24a;--panel:#20201f;--panel2:#262624}
+.vision-page{--hand:#1d6b6a;--warm:#c9821c;--lost:#c2412d;--prior:#c9821c;--panel:#fffdf8;--panel2:#f3efe7}
+:root[data-theme="dark"] .vision-page{--hand:#5fb3ad;--warm:#e0a24a;--lost:#e07a63;--prior:#e0a24a;--panel:#20201f;--panel2:#262624}
 
 .v-heading{max-width:720px}
 .v-heading .tagline{max-width:640px;font-size:17px}
@@ -244,3 +244,16 @@
   .v-rt-model{padding-top:24px}
   .v-rt-model b{font-size:17px}
 }
+
+/* Question 3: guided search, schematic (vision-bounds.js) */
+.v-bd-card{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:12px 14px 10px}
+.v-bd canvas{display:block;width:100%;height:380px}
+.v-bd-ctl{display:flex;align-items:center;gap:12px;margin-top:8px;flex-wrap:wrap;font-family:var(--mono);font-size:11.5px;color:var(--ink3)}
+.v-bd-ctl input{flex:1;min-width:140px;accent-color:var(--warm)}
+.v-bd-ctl output{color:var(--ink);min-width:2ch}
+.v-bd-replay{font:inherit;color:var(--ink2);background:none;border:1px solid var(--rule);border-radius:999px;padding:3px 10px;cursor:pointer}
+.v-bd-replay:hover{border-color:var(--warm);color:var(--warm)}
+.v-bd-sum{margin:8px 0 0;font-family:var(--mono);font-size:11.5px;color:var(--ink3)}.v-bd-sum b{color:var(--warm);font-weight:600}
+.v-bd-leg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-family:var(--mono);font-size:11px;color:var(--ink3)}
+.v-bd-leg span{display:inline-flex;align-items:center;gap:6px}.v-bd-leg i{display:inline-block;width:18px;height:0;border-top:2px solid}
+@media(max-width:560px){.v-bd canvas{height:330px}.v-bd-card{padding:10px 8px 8px}}
