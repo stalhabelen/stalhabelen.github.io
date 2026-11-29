@@ -210,4 +210,16 @@
 .v-rt-hands img{width:100%;height:auto;margin:0!important;border-radius:6px;background:#f3efe7}
 .v-rt-hands figcaption{font-family:var(--mono);font-size:9.5px;color:var(--ink3);text-align:center;white-space:nowrap}
 .v-rt-hands .q i{width:100%;aspect-ratio:300/228;display:grid;place-items:center;border:1.5px dashed var(--rule);border-radius:6px;font-style:normal;font-family:Georgia,serif;font-size:22px;color:var(--warm)}
-@media(max-width:640px){.v-rt-hands{grid-template-columns:repeat(3,1fr)}}
+
+/* Question 3: the contact-print video (scrolls sideways on phones rather than shrinking five panels to nothing) */
+.v-prints-scroll{overflow-x:auto;scrollbar-width:thin;border-radius:10px}
+.v-prints video{display:block;width:100%;min-width:720px;aspect-ratio:1600/620;border-radius:10px;border:1px solid var(--rule);background:#f3efe7}
+.v-rt-card video.v-rt-spec{aspect-ratio:1920/576}
+/* the diagram when its columns stack: inputs keep a modest height, the five hands sit in one row */
+@media(max-width:860px){
+  .v-rt-card > img{max-height:260px;object-fit:contain}
+  .v-rt-hands{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .v-rt-hands figcaption{font-size:9px;white-space:normal;line-height:1.25}
+  .v-rt-hands .q i{font-size:18px}
+}
+@media(max-width:480px){.v-rt-hands{grid-template-columns:repeat(3,minmax(0,1fr))}}

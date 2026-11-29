@@ -1,7 +1,7 @@
 /* Research direction page: the robot-hand strip's object picker, and videos that play only while on screen. */
 (function () {
   const hv = document.getElementById("handsVid");
-  document.querySelectorAll(".v-pick button").forEach(b => b.addEventListener("click", () => {
+  if (hv) document.querySelectorAll(".v-pick button").forEach(b => b.addEventListener("click", () => {
     document.querySelectorAll(".v-pick button").forEach(o => o.setAttribute("aria-pressed", String(o === b)));
     hv.poster = `assets/vision/hands_${b.dataset.v}.jpg`;
     hv.src = `assets/vision/hands_${b.dataset.v}.mp4`;

@@ -104,7 +104,7 @@
         const d = new T.Mesh(new T.SphereGeometry(t > 6.6 ? 0.0024 : 0.0017, 14, 10), t > 6.6 ? DOT : GREEN); d.position.copy(p[p.length - 1]); d.renderOrder = 13; root.add(d); extra.push(d); h.extra.push(d); });
     });
     const sub = name => name === "human" ? (t < 1.6 ? "the recording" : "the person's contacts, in red")
-      : !H[name] ? "loading…" : t < 1.6 ? "the person's contacts" : t < 2.6 ? "the IK pose" : t < 6.6 ? "<em>predicted</em>: sliding onto them" : "<em>predicted</em> pose";
+      : !H[name] ? "loading…" : t < 1.6 ? "the person's contacts" : t < 2.6 ? "the IK pose" : t < 6.6 ? "<em>predicted</em>: sliding onto them" : "<em>predicted</em>: placed by its morphology";
     PANELS.forEach((p, i) => { const sp = cells[i].querySelector("span"); if (p !== "new") sp.innerHTML = sub(p); });
     // one camera for every panel: the side that shows most of the print past the hand, turned by the reader's drag
     const W = stage.clientWidth, Hh = stage.clientHeight, cols = W < 600 ? 2 : 3, rows = Math.ceil(PANELS.length / cols), pw = W / cols, ph = Hh / rows;

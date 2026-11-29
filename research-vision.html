@@ -11,11 +11,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css?v=20261121-robot-data"/>
-<link rel="stylesheet" href="vision.css?v=20261129j"/>
+<link rel="stylesheet" href="vision.css?v=20261129l"/>
 <script src="site.js?v=20261018-sidebar" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
-<script src="vision.js?v=20261129" defer></script>
-<script src="vision-ot.js?v=20261129" defer></script>
+<script src="vision.js?v=20261129k" defer></script>
+<script src="vision-ot.js?v=20261129k" defer></script>
 </head>
 <body class="vision-page">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -68,7 +68,7 @@
         <div class="v-ot-track"><input type="range" min="0" max="1000" value="0" aria-label="Time">
           <ol aria-hidden="true"><li style="left:0%">contacts</li><li style="left:17.8%">IK</li><li style="left:28.9%">slide</li><li style="left:100%">on the contacts</li></ol></div>
       </div>
-      <figcaption>A real recording, an AirPods case held in the fingers. The person's contacts turn red; each of four robot hands starts at its IK pose (blue) and slides along the case onto its own pose on those contacts, the way optimal transport carries them today. The poses are where our retargeter's commands settle each hand in physics. The goal is a model that predicts this pose for any hand, including one it has never seen.</figcaption>
+      <figcaption>A real recording, an AirPods case held in the fingers. The person's contacts turn red; each of four robot hands starts at its IK pose (blue) and slides along the case onto its own pose on those contacts, the way optimal transport carries them today. Each hand ends up positioned on the object in accordance with its own morphology: its finger lengths, joints and palm. The poses are where our retargeter's commands settle each hand in physics. The goal is a model that predicts this pose for any hand, including one it has never seen.</figcaption>
     </figure>
     <figure class="v-fig v-render v-fingers v-traj">
       <video muted loop playsinline autoplay preload="metadata" poster="assets/vision/w22_traj.jpg" src="assets/vision/w22_traj.mp4" aria-label="The whole recording on two Wuji Hand 2.2 hands: the bottle is lifted, carried and handed over along its path. A magnifier on the hand holding it shows the fingers 0.4 seconds ahead in amber; under it, every joint command of that hand over the whole clip, with the present as a cursor and the next 0.4 seconds in amber."></video>
@@ -106,7 +106,7 @@
         </div>
         <p class="v-rt-k">How it learns</p>
         <div class="v-rt-train">
-          <div class="v-rt-card"><img src="assets/vision/human_spectrum_small.jpg" alt="Forty human recordings." width="960" height="288" loading="lazy"><b>many human recordings</b><span>many grasps and objects, and many hand shapes</span></div>
+          <div class="v-rt-card"><video class="v-rt-spec" muted loop playsinline autoplay preload="metadata" poster="assets/vision/human_spectrum_small.jpg" src="assets/vision/human_spectrum.mp4" aria-label="Forty human recordings, each a 2 s loop."></video><b>many human recordings</b><span>many grasps and objects, and many hand shapes</span></div>
           <div class="v-rt-plus" aria-hidden="true">+</div>
           <div class="v-rt-card"><video muted loop playsinline autoplay preload="metadata" poster="assets/vision/hands_grid.jpg?v=2" src="assets/vision/hands_grid.mp4?v=2" aria-label="Ten recordings retargeted onto Wuji 1, Wuji 2.2, Ruka and Inspire in physics, folding into one view."></video><b>our retargeter's results on each robot hand</b><span>the same recordings, retargeted in physics onto Wuji 1, Wuji 2.2, Ruka and Inspire</span></div>
         </div>
@@ -128,20 +128,9 @@
         <h3>How should the motion change for a different hand?</h3>
         <p>Robot hands have their own finger lengths, joints, and palms, so a human motion has to change to suit each one. Learning how it should change also tells us something back: what makes a hand easy to teach from human data, and how future robot hands should be built.</p>
       </div>
-      <figure class="v-fig v-strip">
-        <div class="v-strip-row">
-          <div class="v-strip-scroll">
-            <div class="v-strip-in">
-              <video id="handsVid" muted loop playsinline autoplay preload="metadata" poster="assets/vision/hands_mustard.jpg" src="assets/vision/hands_mustard.mp4" aria-label="One human motion and the same motion retargeted onto Wuji 1, Wuji 2.2, Ruka and Inspire robot hands, in physics."></video>
-              <ol class="v-strip-lab" aria-hidden="true"><li class="src">human</li><li>Wuji 1</li><li>Wuji 2.2</li><li>Ruka</li><li>Inspire</li></ol>
-            </div>
-          </div>
-          <div class="v-next-card"><div class="v-next" aria-hidden="true"><span>?</span></div><p>a future hand</p></div>
-        </div>
-        <div class="v-pick" role="group" aria-label="Object">
-          <button type="button" aria-pressed="true" data-v="mustard">bottle</button><button type="button" data-v="drill">drill</button><button type="button" data-v="dumbbell">dumbbell</button><button type="button" data-v="rubic">Rubik's cube</button><button type="button" data-v="bowl">bowl</button><button type="button" data-v="remote">remote</button>
-        </div>
-        <figcaption>One recorded human motion, retargeted onto four robot hands in physics. Each hand needs a different version of the same motion.</figcaption>
+      <figure class="v-fig v-prints">
+        <div class="v-prints-scroll"><video muted loop playsinline autoplay preload="metadata" poster="assets/vision/hands_prints.jpg" src="assets/vision/hands_prints.mp4" aria-label="The same AirPods case held by a human hand and by Wuji 1, Wuji 2.2, Ruka and Inspire robot hands. Each hand slides off and leaves its contact print on the case: the human's in red, each robot's in blue, all in different places."></video></div>
+        <figcaption>One real recording, an AirPods case held in the fingers, and the pose our retargeter settles each robot hand into in physics. Each hand is positioned on the object in accordance with its own morphology, then slides off and leaves its contact print: the person's in red, each robot's in blue. No two hands touch the case in the same places, so the motion has to change for each one.</figcaption>
       </figure>
     </article>
   </section>
