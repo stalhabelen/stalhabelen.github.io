@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css?v=20261121-robot-data"/>
-<link rel="stylesheet" href="vision.css?v=20261129f"/>
+<link rel="stylesheet" href="vision.css?v=20261129g"/>
 <script src="site.js?v=20261018-sidebar" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
 <script src="vision.js?v=20261129" defer></script>
@@ -109,8 +109,8 @@
           </div>
           <div class="v-flow-arrow" aria-hidden="true">→</div>
           <div class="v-flow-out"><p class="v-flow-h">Any robot hand</p>
-            <div class="v-flow-hands"><figure><img src="assets/vision/robot_wuji.jpg" alt="Wuji 1" width="328" height="253" loading="lazy"><figcaption>Wuji 1</figcaption></figure><figure><img src="assets/vision/robot_wuji2.jpg" alt="Wuji 2.2" width="328" height="253" loading="lazy"><figcaption>Wuji 2.2</figcaption></figure><figure><img src="assets/vision/robot_ruka.jpg" alt="Ruka" width="328" height="253" loading="lazy"><figcaption>Ruka</figcaption></figure><figure><img src="assets/vision/robot_inspire.jpg" alt="Inspire" width="328" height="253" loading="lazy"><figcaption>Inspire</figcaption></figure></div>
-            <p class="v-flow-s">the same motion, fitted to each hand's morphology</p></div>
+            <video class="v-flow-vid" muted loop playsinline autoplay preload="metadata" poster="assets/vision/hands_grid.jpg" src="assets/vision/hands_grid.mp4" aria-label="A grid of forty tiles: ten real recordings, each retargeted onto Wuji 1, Wuji 2.2, Ruka and Inspire in physics. The grid folds into the centre and one large view grows out of it, the four hands in turn on the same AirPods case."></video>
+            <p class="v-flow-s">ten recordings on Wuji 1, Wuji 2.2, Ruka and Inspire, in physics; one model for all of them</p></div>
         </div>
         <figcaption>How the pieces fit: human motion says how a hand coordinates its fingers on an object; human morphology says how that motion changes with the hand's shape. A model trained on both should carry the motion to robot hands, which are just more shapes on the same axis.</figcaption>
       </figure>
