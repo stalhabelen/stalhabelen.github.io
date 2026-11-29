@@ -40,7 +40,7 @@
   const NEED = [firstOK(0), firstOK(1)];
   let N = 16, R = null, t0 = performance.now(), W = 0, Hc = 0, dpr = 1;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function setN(i) { N = NS[i]; R = [run(0, N), run(1, N)]; nOut.innerHTML = N === 1 ? `1 <b style="color:var(--warm);font-weight:600">★ goal</b>: the model's guess alone` : String(N); t0 = performance.now(); }
+  function setN(i) { N = NS[i]; R = [run(0, N), run(1, N)]; nOut.innerHTML = N === 1 ? `1 <span class="v-bd-star" aria-hidden="true">★</span><b class="v-bd-goal">goal</b>: the model's guess alone` : String(N); t0 = performance.now(); }
   function sizeUp() { dpr = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; Hc = W < 560 ? 330 : 380; cv.style.height = Hc + "px"; cv.width = Math.round(W * dpr); cv.height = Math.round(Hc * dpr); }
   const css = n => getComputedStyle(fig).getPropertyValue(n).trim();
   function draw(now) {
@@ -106,7 +106,7 @@
     if (!reduce && (now - t0) / 1000 > DUR + 1.6) t0 = now;
     if (onScreen) requestAnimationFrame(draw); else running = false;
   }
-  slider.max = NS.length - 1; slider.value = NS.indexOf(16);
+  slider.max = NS.length - 1; slider.value = 0;   // opens on the goal: one sample, the model's guess alone
   slider.addEventListener("input", () => setN(+slider.value));
   replay.addEventListener("click", () => { t0 = performance.now(); });
   let onScreen = false, running = false;

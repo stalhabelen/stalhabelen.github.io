@@ -257,3 +257,7 @@
 .v-bd-leg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-family:var(--mono);font-size:11px;color:var(--ink3)}
 .v-bd-leg span{display:inline-flex;align-items:center;gap:6px}.v-bd-leg i{display:inline-block;width:18px;height:0;border-top:2px solid}
 @media(max-width:560px){.v-bd canvas{height:330px}.v-bd-card{padding:10px 8px 8px}}
+.v-bd-goal{color:var(--warm);font-weight:600}
+.v-bd-star{display:inline-block;color:var(--warm);font-size:30px;line-height:0;vertical-align:-6px;margin:0 3px 0 4px;animation:vBdStar 1.4s ease-in-out infinite;text-shadow:0 0 10px color-mix(in srgb,var(--warm) 60%,transparent)}
+@keyframes vBdStar{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.45);opacity:.35}}
+@media(prefers-reduced-motion:reduce){.v-bd-star{animation:none}}
