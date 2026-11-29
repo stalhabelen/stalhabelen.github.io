@@ -183,3 +183,25 @@
 .v-flow-row{grid-template-columns:minmax(0,1fr) 22px minmax(0,.72fr) 22px minmax(0,1.45fr)}
 .v-flow-vid{display:block;width:100%;aspect-ratio:16/9;border-radius:6px;background:#f3efe7}
 @media(max-width:860px){.v-flow-row{grid-template-columns:1fr}}
+
+/* ---- what the model does / how it learns */
+.v-rt{margin-top:30px}
+.v-rt-k{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin:0 0 10px}
+.v-rt-k:not(:first-child){margin-top:26px}
+.v-rt-row{display:grid;grid-template-columns:minmax(0,1fr) 20px minmax(0,.8fr) 20px minmax(0,1.1fr);gap:10px;align-items:center}
+.v-rt-ins{display:grid;gap:10px}
+.v-rt-card,.v-rt-model{position:relative;background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:10px 12px 11px;display:flex;flex-direction:column;gap:3px}
+.v-rt-card img,.v-rt-card video{width:100%;height:auto;border-radius:6px;background:#f3efe7;margin:14px 0 4px;display:block}
+.v-rt-card video{aspect-ratio:16/9}
+.v-rt-card b,.v-rt-model b{font-weight:500;font-size:16px;color:var(--ink);line-height:1.3}
+.v-rt-card > span:not(.v-rt-tag),.v-rt-model > span:not(.v-rt-tag){font-size:13.5px;line-height:1.45;color:var(--ink3)}
+.v-rt-tag{position:absolute;left:12px;top:8px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--warm)}
+.v-rt-model{border:1.5px solid var(--warm);padding-top:28px;background:linear-gradient(180deg,var(--panel),color-mix(in srgb,var(--warm) 8%,var(--panel)))}
+.v-rt-model b{font-size:19px}
+.v-rt-model em{font-style:normal;font-family:var(--mono);font-size:10.5px;color:var(--ink3);margin-top:8px;padding-top:8px;border-top:1px dashed var(--rule)}
+.v-rt-out svg{width:100%;height:30px;margin-top:4px}
+.v-rt-out svg path{fill:none;stroke:var(--warm);stroke-width:2;stroke-linecap:round}
+.v-rt-out svg path.b{stroke:var(--ink2);opacity:.6}.v-rt-out svg path.c{stroke:var(--ink3);opacity:.5}
+.v-rt-arrow,.v-rt-plus{font-family:var(--mono);font-size:20px;color:var(--ink3);text-align:center}
+.v-rt-train{display:grid;grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr);gap:10px;align-items:center}
+@media(max-width:860px){.v-rt-row,.v-rt-train{grid-template-columns:1fr}.v-rt-arrow{transform:rotate(90deg)}}

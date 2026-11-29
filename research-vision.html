@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css?v=20261121-robot-data"/>
-<link rel="stylesheet" href="vision.css?v=20261129g"/>
+<link rel="stylesheet" href="vision.css?v=20261129h"/>
 <script src="site.js?v=20261018-sidebar" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
 <script src="vision.js?v=20261129" defer></script>
@@ -91,28 +91,26 @@
         <div class="v-spec-scale" aria-hidden="true"><span>pinch · 15 mm</span><i></i><span>grasp aperture, thumb tip to index tip</span><i></i><span>130 mm · whole hand</span></div>
         <figcaption>Forty real recordings of a human hand on 22 everyday objects, each a 2 s loop around the moment it holds the object most, ordered by how far apart the thumb and index tips are. The colour band under each places it on that spectrum.</figcaption>
       </figure>
-      <figure class="v-fig v-flow">
-        <div class="v-flow-row">
-          <div class="v-flow-in">
-            <div class="v-flow-card"><p class="v-flow-h">Human motion</p><img src="assets/vision/human_spectrum_small.jpg" alt="The forty recordings, small." width="960" height="288" loading="lazy"><p class="v-flow-s">how hands move, across grasps</p></div>
-            <div class="v-flow-card"><p class="v-flow-h">Human morphology</p><img src="assets/vision/human_shapes.jpg" alt="Eight human hands of different size and proportion, from 218 mm to 170 mm, the recorded hand first." width="1600" height="360" loading="lazy"><p class="v-flow-s">how hands differ, from MANO's shape space; the recorded hand in amber</p></div>
+      <figure class="v-fig v-rt">
+        <p class="v-rt-k">What the model does</p>
+        <div class="v-rt-row">
+          <div class="v-rt-ins">
+            <div class="v-rt-card"><span class="v-rt-tag">input 1</span><img src="assets/vision/rt_in_human.jpg" alt="A recorded human hand holding an AirPods case." width="560" height="330" loading="lazy"><b>a human recording</b><span>how the hand moves and where the object goes</span></div>
+            <div class="v-rt-card"><span class="v-rt-tag">input 2</span><img src="assets/vision/rt_in_hand.jpg" alt="A Ruka robot hand on its own." width="560" height="330" loading="lazy"><b>a robot hand</b><span>its fingers, joints and sizes, any hand</span></div>
           </div>
-          <div class="v-flow-arrow" aria-hidden="true">→</div>
-          <div class="v-flow-model">
-            <p class="v-flow-h">A model of hand motion</p>
-            <div class="v-mod-in">
-              <div><svg viewBox="0 0 48 36" aria-hidden="true"><path class="ln" d="M4 30 C14 30 16 8 26 10 S38 22 44 6"/><circle class="am" cx="26" cy="10" r="3.2"/></svg><span>object path</span></div>
-              <div><svg viewBox="0 0 48 36" aria-hidden="true"><rect class="ob" x="8" y="10" width="32" height="18" rx="9"/><circle class="rd" cx="15" cy="13" r="2.6"/><circle class="rd" cx="23" cy="11" r="2.6"/><circle class="rd" cx="31" cy="12" r="2.6"/><circle class="rd" cx="36" cy="22" r="2.6"/></svg><span>contacts</span></div>
-              <div><svg viewBox="0 0 48 36" aria-hidden="true"><path class="hd" d="M17 33 V17 c0-2 3-2 3 0 v-9 c0-2 3-2 3 0 v8 -10 c0-2 3-2 3 0 v10 -8 c0-2 3-2 3 0 v10 -5 c0-2 3-2 3 0 v12 c0 6-4 10-9 10 h-1 c-3 0-5-1-5-3Z"/></svg><span>hand morphology coordination</span></div>
-            </div>
-            <p class="v-mod-o"><b>out</b> how every finger moves, over time · morphology relations</p>
-          </div>
-          <div class="v-flow-arrow" aria-hidden="true">→</div>
-          <div class="v-flow-out"><p class="v-flow-h">Any robot hand</p>
-            <video class="v-flow-vid" muted loop playsinline autoplay preload="metadata" poster="assets/vision/hands_grid.jpg" src="assets/vision/hands_grid.mp4" aria-label="A grid of forty tiles: ten real recordings, each retargeted onto Wuji 1, Wuji 2.2, Ruka and Inspire in physics. The grid folds into the centre and one large view grows out of it, the four hands in turn on the same AirPods case."></video>
-            <p class="v-flow-s">ten recordings on Wuji 1, Wuji 2.2, Ruka and Inspire, in physics; one model for all of them</p></div>
+          <div class="v-rt-arrow" aria-hidden="true">→</div>
+          <div class="v-rt-model"><span class="v-rt-tag">model</span><b>learned retargeting</b><span>turns the human motion into commands for that hand, in one step</span><em>today: a search of 64 candidates × 6 rounds every 0.15 s</em></div>
+          <div class="v-rt-arrow" aria-hidden="true">→</div>
+          <div class="v-rt-card v-rt-out"><span class="v-rt-tag">output</span><img src="assets/vision/rt_out.jpg" alt="The Ruka hand holding the AirPods case on the person's contacts." width="560" height="330" loading="lazy"><b>the hand's joint commands, over time</b><span>so the object follows the human's path</span>
+            <svg viewBox="0 0 200 40" aria-hidden="true"><path d="M2 30 C30 30 40 8 70 10 S120 30 150 18 S190 14 198 14"/><path d="M2 34 C34 34 46 16 76 18 S124 34 156 26 S192 22 198 22" class="b"/><path d="M2 37 C36 37 50 24 80 26 S128 37 160 32 S194 30 198 30" class="c"/></svg></div>
         </div>
-        <figcaption>How the pieces fit: human motion says how a hand coordinates its fingers on an object; human morphology says how that motion changes with the hand's shape. A model trained on both should carry the motion to robot hands, which are just more shapes on the same axis.</figcaption>
+        <p class="v-rt-k">How it learns</p>
+        <div class="v-rt-train">
+          <div class="v-rt-card"><img src="assets/vision/human_spectrum_small.jpg" alt="Forty human recordings." width="960" height="288" loading="lazy"><b>many human recordings</b><span>many grasps and objects, and many hand shapes</span></div>
+          <div class="v-rt-plus" aria-hidden="true">+</div>
+          <div class="v-rt-card"><video muted loop playsinline autoplay preload="metadata" poster="assets/vision/hands_grid.jpg" src="assets/vision/hands_grid.mp4" aria-label="Ten recordings retargeted onto Wuji 1, Wuji 2.2, Ruka and Inspire in physics, folding into one view."></video><b>our retargeter's results on each robot hand</b><span>the same recordings, retargeted in physics onto Wuji 1, Wuji 2.2, Ruka and Inspire</span></div>
+        </div>
+        <figcaption>The model learns retargeting from pairs: a human recording, and what our search-based retargeter made of it on a robot hand. Given the hand's shape as an input, it should produce the commands for a hand it was never trained on.</figcaption>
       </figure>
     </article>
 
