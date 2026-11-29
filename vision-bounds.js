@@ -19,7 +19,7 @@
     for (let s = 0; s < S; s++) { const t = s / (S - 1); let best = h, bc = 1e9;
       for (let i = 0; i < N; i++) { const c = cand(lane, s, i), k = Math.abs(c - need(t)) + WC * Math.abs(c - h); if (k < bc) { bc = k; best = c; } }
       h += Math.max(-STEP, Math.min(STEP, best - h)); H.push(h);
-      if (Math.abs(h - need(t)) > TOL) { lost = s; break; } }
+      if (lost < 0 && Math.abs(h - need(t)) > (t < 0.35 ? 0.15 : TOL)) lost = s; }   // before the grasp closes, a miss is not yet a drop; the hand keeps going after a drop
     return { H, lost };
   }
   const firstOK = lane => NS.find(n => run(lane, n).lost < 0);
@@ -66,19 +66,23 @@
       ctx.setLineDash([5, 4]); ctx.strokeStyle = C.ink3; ctx.lineWidth = 1.4; path(ref, 0, S - 1); ctx.stroke(); ctx.setLineDash([]);
       ctx.setLineDash([1.5, 3]); ctx.strokeStyle = C.hand; ctx.globalAlpha = 0.7; ctx.lineWidth = 1.4; path(need, 0, S - 1); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
       // the robot hand so far
-      const end = res.lost >= 0 ? Math.min(sNow, res.lost) : Math.min(sNow, res.H.length - 1);
-      ctx.strokeStyle = C.hand; ctx.lineWidth = 2.6; ctx.lineJoin = "round"; path((t, s) => res.H[s], 0, end); ctx.stroke();
+      const end = sNow, cut = res.lost >= 0 ? Math.min(sNow, res.lost) : end;
+      ctx.strokeStyle = C.hand; ctx.lineWidth = 2.6; ctx.lineJoin = "round"; path((t, s) => res.H[s], 0, cut); ctx.stroke();
+      if (end > cut) { ctx.strokeStyle = C.lost; ctx.globalAlpha = 0.7; ctx.lineWidth = 2; path((t, s) => res.H[s], cut, end); ctx.stroke(); ctx.globalAlpha = 1; }
       // this step's samples (and a short fading trail)
-      if (prog < 1 && (res.lost < 0 || sNow <= res.lost)) for (let k = 0; k < 6; k++) { const s = sNow - k * 3; if (s < 0) break;
+      if (prog < 1) for (let k = 0; k < 6; k++) { const s = sNow - k * 3; if (s < 0) break;
         const n = Math.min(N, 48); ctx.fillStyle = lane === 0 ? C.ink3 : C.warm; ctx.globalAlpha = (1 - k / 6) * 0.75;
         for (let i = 0; i < n; i++) { const v = cand(lane, s, i); if (v < lo || v > hi) continue; ctx.beginPath(); ctx.arc(X(s / (S - 1)) + (hash(s, i, 9) - 0.5) * 6, Y(v), 2, 0, 7); ctx.fill(); } }
       ctx.globalAlpha = 1;
       // the hand's head, and the outcome
       const lostNow = res.lost >= 0 && sNow >= res.lost, hx = X(end / (S - 1)), hy = Y(res.H[end]);
-      ctx.lineWidth = 2.4; ctx.fillStyle = C.panel; ctx.strokeStyle = lostNow ? C.lost : C.hand; ctx.beginPath(); ctx.arc(hx, hy, 5.5, 0, 7); ctx.fill(); ctx.stroke();
-      if (lostNow) { ctx.strokeStyle = C.lost; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(hx - 4, hy - 4); ctx.lineTo(hx + 4, hy + 4); ctx.moveTo(hx + 4, hy - 4); ctx.lineTo(hx - 4, hy + 4); ctx.stroke(); }
+      if (lostNow) { const lx = X(res.lost / (S - 1)), ly = Y(res.H[res.lost]);          // where the object was dropped
+        ctx.fillStyle = C.panel; ctx.strokeStyle = C.lost; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.arc(lx, ly, 6, 0, 7); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(lx - 3.5, ly - 3.5); ctx.lineTo(lx + 3.5, ly + 3.5); ctx.moveTo(lx + 3.5, ly - 3.5); ctx.lineTo(lx - 3.5, ly + 3.5); ctx.stroke();
+        ctx.font = `11px ${mono}`; ctx.fillStyle = C.lost; ctx.textAlign = "center"; ctx.fillText("dropped", lx, ly - 11); }
+      if (prog < 1 || !lostNow) { ctx.lineWidth = 2.4; ctx.fillStyle = C.panel; ctx.strokeStyle = lostNow ? C.lost : C.hand; ctx.beginPath(); ctx.arc(hx, hy, 5, 0, 7); ctx.fill(); ctx.stroke(); }
       ctx.textAlign = "left"; ctx.font = `600 12px ${mono}`;
-      const done = prog >= 1 || lostNow, okTxt = W < 560 ? "kept" : "object kept", lostTxt = W < 560 ? "lost" : "object lost";
+      ctx.textAlign = "left"; const done = prog >= 1 || lostNow, okTxt = W < 560 ? "kept" : "object kept", lostTxt = W < 560 ? "lost" : "object lost";
       ctx.fillStyle = !done ? C.ink3 : lostNow ? C.lost : C.hand;
       ctx.fillText(!done ? "…" : lostNow ? lostTxt : okTxt, W - Rm + 10, y0 + laneH / 2 + 4);
       ctx.font = `11px ${mono}`; ctx.fillStyle = C.ink3; ctx.fillText(lane === 0 ? (W < 560 ? "random" : "random") : (W < 560 ? "bounded" : "in bounds"), W - Rm + 10, y0 + laneH / 2 - 12);
