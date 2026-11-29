@@ -70,9 +70,9 @@
       </div>
       <figcaption>A real recording, an AirPods case held in the fingers. The person's contacts turn red; each of four robot hands starts at its IK pose (blue) and slides along the case onto its own pose on those contacts, the way optimal transport carries them today. The poses are where our retargeter's commands settle each hand in physics. The goal is a model that predicts this pose for any hand, including one it has never seen.</figcaption>
     </figure>
-    <figure class="v-fig v-render v-fingers">
-      <video muted loop playsinline autoplay preload="metadata" poster="assets/vision/w22_real_fingers.jpg" src="assets/vision/w22_real_fingers.mp4" aria-label="The lift in slow motion along the bottle's path: the camera visits each finger of the right Wuji Hand 2.2, thumb to pinky, its joint commands listed live. A table lists each finger's four joint commands now and 0.4 seconds ahead; the finger as commanded ahead is drawn in amber."></video>
-      <figcaption>The lift, slowed six times, along the bottle's path (amber ahead, grey behind). The camera visits each finger of the hand holding the bottle from a clear outside view; the visited finger is dark, its four joints ringed, and the table shows its joint commands from the run (THJ for the thumb, FFJ, MFJ, RFJ, LFJ for the others) live, now and 0.4 s ahead. Where the finger will be 0.4 s on is drawn in amber. This is what the model would have to predict to keep the bottle on its path.</figcaption>
+    <figure class="v-fig v-render v-fingers v-traj">
+      <video muted loop playsinline autoplay preload="metadata" poster="assets/vision/w22_traj.jpg" src="assets/vision/w22_traj.mp4" aria-label="The whole recording on two Wuji Hand 2.2 hands: the bottle is lifted, carried and handed over along its path. A magnifier on the hand holding it shows the fingers 0.4 seconds ahead in amber; under it, every joint command of that hand over the whole clip, with the present as a cursor and the next 0.4 seconds in amber."></video>
+      <figcaption>The whole trajectory at once: the bottle lifted, carried and handed over along its path (grey behind, amber ahead). The magnifier follows the hand holding the bottle and shows its fingers 0.4 s ahead in amber; under it, all twenty joint commands of that hand over the whole clip, from our retargeter's run, with the present as a cursor and the next 0.4 s in amber. These are the commands the model would predict, along the whole path.</figcaption>
     </figure>
   </section>
 

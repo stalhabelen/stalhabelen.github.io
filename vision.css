@@ -141,3 +141,4 @@
 .v-flow-hands figcaption{font-family:var(--mono);font-size:10px;color:var(--ink3);text-align:center;margin-top:2px}
 @media(max-width:860px){.v-flow-row{grid-template-columns:1fr}.v-flow-arrow{transform:rotate(90deg)}}
 .v-flow img{height:auto}
+.v-traj video{aspect-ratio:1600/1000}
