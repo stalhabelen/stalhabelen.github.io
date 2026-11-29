@@ -42,7 +42,7 @@
     <div class="v-heading">
       <p class="eyebrow">Research direction · PhD</p>
       <h1>From human motion to robot&nbsp;dexterity.</h1>
-      <p class="tagline">Robot policies already learn a task's rough actions from human demonstrations. What they lack is physically valid interaction with objects. In my PhD I want to learn how the human hand moves, and use that to guide robot hands of any shape.</p>
+      <p class="tagline">Robot policies already learn a task's rough actions from human demonstrations. What they lack is physically valid interaction with objects. In my PhD I want to learn from large-scale human data how the hand coordinates its joints to move an object, and use that to guide robot hands of any shape.</p>
     </div>
   </header>
 
@@ -51,7 +51,7 @@
   <!-- ============================================================ the idea -->
   <section class="v-sec" aria-labelledby="idea-h">
     <h2 class="section-label" id="idea-h">The idea</h2>
-    <p class="v-lead">To make a robot hand follow a human, today the retargeter searches for its commands from scratch in every clip, sampling candidates around the human reference. I want a model that has learned those commands: given where the object should go, it predicts the robot hand's commands along the way.</p>
+    <p class="v-lead">To make a robot hand follow a human, today the retargeter finds a good motion again for every new clip, sampling robot commands around the human reference. Optimal transport tells it where the robot hand should touch the object, but not how the hand should move to get there. I want a model that has learned this from human data, how the hand coordinates its joints to move an object, and that guides the search instead of random sampling.</p>
     <figure class="v-fig v-ot" id="otDemo">
       <div class="v-ot-stage">
         <canvas aria-label="A recorded human hand holds an AirPods case; its contacts turn red. A robot hand starts at its IK pose in blue and slides along the case onto its own pose on those contacts. Pick a hand, drag to turn."></canvas>
@@ -68,11 +68,11 @@
         <div class="v-ot-track"><input type="range" min="0" max="1000" value="0" aria-label="Time">
           <ol aria-hidden="true"><li style="left:0%">contacts</li><li style="left:17.8%">IK</li><li style="left:28.9%">slide</li><li style="left:100%">on the contacts</li></ol></div>
       </div>
-      <figcaption>A real recording, an AirPods case held in the fingers. The person's contacts turn red; each of four robot hands starts at its IK pose (blue) and slides along the case onto its own pose on those contacts, the way optimal transport carries them today. Each hand ends up positioned on the object in accordance with its own morphology: its finger lengths, joints and palm. The poses are where our retargeter's commands settle each hand in physics. The goal is a model that predicts this pose for any hand, including one it has never seen.</figcaption>
+      <figcaption>A real recording, an AirPods case held in the fingers. The person's contacts turn red; each of four robot hands starts at its IK pose (blue) and slides along the case onto its own pose on those contacts, the way optimal transport carries them today. Each hand ends up positioned on the object in accordance with its own morphology: its finger lengths, joints and palm. The poses are where our retargeter's commands settle each hand in physics. Optimal transport gives where each hand touches; the model should also give how it moves there, for any hand, including one it has never seen.</figcaption>
     </figure>
     <figure class="v-fig v-render v-fingers v-traj">
       <video muted loop playsinline autoplay preload="metadata" poster="assets/vision/w22_traj.jpg" src="assets/vision/w22_traj.mp4" aria-label="The whole recording on two Wuji Hand 2.2 hands: the bottle is lifted, carried and handed over along its path. A magnifier on the hand holding it shows the fingers 0.4 seconds ahead in amber; under it, every joint command of that hand over the whole clip, with the present as a cursor and the next 0.4 seconds in amber."></video>
-      <figcaption>The whole trajectory at once: the bottle lifted, carried and handed over along its path (grey behind, amber ahead). The magnifier follows the hand holding the bottle and shows its fingers 0.4 s ahead in amber; under it, all twenty joint commands of that hand over the whole clip, from our retargeter's run, with the present as a cursor and the next 0.4 s in amber. These are the commands the model would predict, along the whole path.</figcaption>
+      <figcaption>The whole trajectory at once: the bottle lifted, carried and handed over along its path (grey behind, amber ahead). The magnifier follows the hand holding the bottle and shows its fingers 0.4 s ahead in amber; under it, all twenty joint commands of that hand over the whole clip, from our retargeter's run, with the present as a cursor and the next 0.4 s in amber. These are the commands the model should guide the search toward, along the whole path.</figcaption>
     </figure>
   </section>
 
@@ -83,13 +83,25 @@
     <article class="v-q v-q-wide">
       <div class="v-q-text">
         <p class="v-q-n">Question 1</p>
-        <h3>Can a model learn how the whole hand moves?</h3>
-        <p>Contact tells us where the hand touches an object, not how it got there. Fingers do not move independently: a few coordinated patterns explain most of a grasp. I want to train a model on many human hands holding many objects, from a fingertip pinch to a whole-hand grasp, that predicts this coordination for the whole hand, over time, and for hands of different shapes.</p>
+        <h3>Can a model learn how the whole hand coordinates its joints?</h3>
+        <p>Contact tells us where the hand touches an object, not how it got there. Fingers do not move independently, but how they move together is not fixed: it depends on the object and on the motion so far. A fixed linear basis of human postures cannot capture that. I want to train a model on large-scale human data, many hands holding many objects, from a fingertip pinch to a whole-hand grasp, that predicts this coordination for the whole hand as the motion unfolds.</p>
       </div>
       <figure class="v-fig v-spec">
         <video muted loop playsinline autoplay preload="metadata" poster="assets/vision/human_spectrum.jpg" src="assets/vision/human_spectrum.mp4" aria-label="Forty real recordings of a human hand holding everyday objects, from a fingertip pinch on a small remote to a wide grasp on a roll of tape, ordered left to right and top to bottom by grasp aperture."></video>
         <div class="v-spec-scale" aria-hidden="true"><span>pinch · 15 mm</span><i></i><span>grasp aperture, thumb tip to index tip</span><i></i><span>130 mm · whole hand</span></div>
         <figcaption>Forty real recordings of a human hand on 22 everyday objects, each a 2 s loop around the moment it holds the object most, ordered by how far apart the thumb and index tips are. The colour band under each places it on that spectrum.</figcaption>
+      </figure>
+    </article>
+
+    <article class="v-q v-q-wide">
+      <div class="v-q-text">
+        <p class="v-q-n">Question 2</p>
+        <h3>Can this coordination be transferred to a robot hand through learning?</h3>
+        <p>Robot hands have their own finger lengths, joints, and palms, so a human motion has to change to suit each one. Today that mapping is hand-designed for each robot. I want to learn it instead: given a hand's morphology, the model turns human coordination into that hand's commands, so each hand is positioned on the object in its own way.</p>
+      </div>
+      <figure class="v-fig v-prints">
+        <div class="v-prints-scroll"><video muted loop playsinline autoplay preload="metadata" poster="assets/vision/hands_prints.jpg" src="assets/vision/hands_prints.mp4" aria-label="The same AirPods case held by a human hand and by Wuji 1, Wuji 2.2, Ruka and Inspire robot hands. Each hand slides off and leaves its contact print on the case: the human's in red, each robot's in blue, all in different places."></video></div>
+        <figcaption>One real recording, an AirPods case held in the fingers, and the pose our retargeter settles each robot hand into in physics. Each hand is positioned on the object in accordance with its own morphology, then slides off and leaves its contact print: the person's in red, each robot's in blue. No two hands touch the case in the same places, so the motion has to change for each one.</figcaption>
       </figure>
       <figure class="v-fig v-rt">
         <p class="v-rt-k">What the model does</p>
@@ -110,28 +122,16 @@
           <div class="v-rt-plus" aria-hidden="true">+</div>
           <div class="v-rt-card"><video muted loop playsinline autoplay preload="metadata" poster="assets/vision/hands_grid.jpg?v=2" src="assets/vision/hands_grid.mp4?v=2" aria-label="Ten recordings retargeted onto Wuji 1, Wuji 2.2, Ruka and Inspire in physics, folding into one view."></video><b>our retargeter's results on each robot hand</b><span>the same recordings, retargeted in physics onto Wuji 1, Wuji 2.2, Ruka and Inspire</span></div>
         </div>
-        <figcaption>The model learns retargeting from pairs: a human recording, and what our search-based retargeter made of it on a robot hand. Given the hand's shape as an input, it should produce the commands for a hand it was never trained on.</figcaption>
+        <figcaption>The model learns the transfer from pairs: a human recording, and what our retargeter found for it on a robot hand in physics, human-like motions that hold the object. Given the hand's morphology as an input instead of a hand-designed mapping, it should produce the commands for a hand it was never trained on.</figcaption>
       </figure>
-    </article>
-
-    <article class="v-q v-q-wide">
-      <div class="v-q-text">
-        <p class="v-q-n">Question 2</p>
-        <h3>How many fewer samples does a robot hand need?</h3>
-        <p>If the model predicts the commands, the search no longer starts from random samples: if a correction is needed, it starts from the prediction and only refines it. I want to measure how many fewer samples a robot hand needs to keep its grasp through a long task, and whether it still recovers when the reference is wrong. The final aim is not to use optimization at all.</p>
-      </div>
     </article>
 
     <article class="v-q v-q-wide">
       <div class="v-q-text">
         <p class="v-q-n">Question 3</p>
-        <h3>How should the motion change for a different hand?</h3>
-        <p>Robot hands have their own finger lengths, joints, and palms, so a human motion has to change to suit each one. Learning how it should change also tells us something back: what makes a hand easy to teach from human data, and how future robot hands should be built.</p>
+        <h3>How many fewer samples does a new robot hand need?</h3>
+        <p>If this model guides the search instead of random sampling, the search starts from its prediction and only refines it. I want to measure how many fewer samples a new robot hand needs to move the object the way the human did, and whether we will still need a sampling-based optimizer at all. The answer could also tell us how to design future robot hands: what makes a hand easy to teach from human data.</p>
       </div>
-      <figure class="v-fig v-prints">
-        <div class="v-prints-scroll"><video muted loop playsinline autoplay preload="metadata" poster="assets/vision/hands_prints.jpg" src="assets/vision/hands_prints.mp4" aria-label="The same AirPods case held by a human hand and by Wuji 1, Wuji 2.2, Ruka and Inspire robot hands. Each hand slides off and leaves its contact print on the case: the human's in red, each robot's in blue, all in different places."></video></div>
-        <figcaption>One real recording, an AirPods case held in the fingers, and the pose our retargeter settles each robot hand into in physics. Each hand is positioned on the object in accordance with its own morphology, then slides off and leaves its contact print: the person's in red, each robot's in blue. No two hands touch the case in the same places, so the motion has to change for each one.</figcaption>
-      </figure>
     </article>
   </section>
 
@@ -146,13 +146,13 @@
       </li>
       <li>
         <p class="v-plan-n">Step 2</p>
-        <h3>Learn a model of hand motion</h3>
-        <p>A model that predicts how the whole hand moves to reach and keep its contacts, extending a contact model that already predicts where the hand touches the object.</p>
+        <h3>Learn how the hand coordinates its joints</h3>
+        <p>A model that predicts how the whole hand moves to reach and keep its contacts, depending on the object and the motion so far, extending a contact model that already predicts where the hand touches the object.</p>
       </li>
       <li>
         <p class="v-plan-n">Step 3</p>
         <h3>Use it to guide robot hands</h3>
-        <p>Replace random sampling in retargeting and control with this model, measure the samples saved and the grasps kept, and test it on robot hands of different shapes, in simulation and on real hardware.</p>
+        <p>Transfer it to each robot hand through its morphology, let it guide the search instead of random sampling, measure the samples saved and the grasps kept, and test it on robot hands of different shapes, in simulation and on real hardware.</p>
       </li>
     </ol>
     <p class="v-goal">My goal is robots that learn from how humans move and understand the physics behind it: learning and optimization together, so human motion becomes robot dexterity.</p>
