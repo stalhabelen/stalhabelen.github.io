@@ -19,8 +19,22 @@
     for (let s = 0; s < S; s++) { const t = s / (S - 1); let best = h, bc = 1e9;
       for (let i = 0; i < N; i++) { const c = cand(lane, s, i), k = Math.abs(c - need(t)) + WC * Math.abs(c - h); if (k < bc) { bc = k; best = c; } }
       h += Math.max(-STEP, Math.min(STEP, best - h)); H.push(h);
-      if (lost < 0 && Math.abs(h - need(t)) > (t < 0.35 ? 0.15 : TOL)) lost = s; }   // before the grasp closes, a miss is not yet a drop; the hand keeps going after a drop
-    return { H, lost };
+      if (lane === 0 && lost < 0 && Math.abs(h - need(t)) > (t < 0.35 ? 0.15 : TOL)) lost = s; }   // inside the bounds the grasp holds   // before the grasp closes, a miss is not yet a drop; the hand keeps going after a drop
+    // what is drawn: the random lane's hand jitters sharply step to step; the bounded one wanders softly inside its bounds
+    // random lane: before a drop the hand peels away from where it should be, against the motion, so the drop is far from both lines
+    let away = 0, sg = 1;
+    if (lost >= 0) { const tl = lost / (S - 1); sg = need(Math.min(1, tl + 0.02)) < need(tl) ? 1 : -1; }
+    const D = H.map((v, s) => { const t = s / (S - 1);
+      if (lost >= 0 && lane === 0) away = sg * (0.17 * sm((s - (lost - 50)) / 50) + 0.08 * sm((s - lost) / 60));
+      if (lane === 0) { const k = Math.floor(s / 3), a = (s % 3) / 3, z = j => (j % 2 ? 1 : -1) * (0.35 + hash(j, 7, 3)) * 0.05;   // sharp teeth
+        return Math.max(0.08, Math.min(0.8, v + away + z(k) * (1 - a) + z(k + 1) * a)); }
+      const k = Math.floor(s / 6), a = sm((s % 6) / 6), z = j => (hash(j, 5, 4) - 0.5) * 2 * 0.9 * mw(t);   // soft wander inside the bounds
+      const w = v + z(k) * (1 - a) + z(k + 1) * a, b = 0.85 * mw(t); return Math.max(mc(t) - b, Math.min(mc(t) + b, w)); });   // the bounded hand never leaves the bounds, even when it drops
+    if (lane === 0 && lost >= 0) {                          // mark the drop where the hand is clearly far from what it needs
+      let k = lost, best = -1;                             // the first point where the gap passes 0.34, or else its widest point soon after the miss
+      for (let j = lost; j <= Math.min(S - 1, lost + 80); j++) { const gp = Math.abs(D[j] - need(j / (S - 1))); if (gp > best) { best = gp; k = j; } if (gp >= 0.34) { k = j; break; } }
+      lost = k; }
+    return { H: D, lost };
   }
   const firstOK = lane => NS.find(n => run(lane, n).lost < 0);
   const NEED = [firstOK(0), firstOK(1)];
@@ -67,7 +81,7 @@
       ctx.setLineDash([1.5, 3]); ctx.strokeStyle = C.hand; ctx.globalAlpha = 0.7; ctx.lineWidth = 1.4; path(need, 0, S - 1); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
       // the robot hand so far
       const end = sNow, cut = res.lost >= 0 ? Math.min(sNow, res.lost) : end;
-      ctx.strokeStyle = C.hand; ctx.lineWidth = 2.6; ctx.lineJoin = "round"; path((t, s) => res.H[s], 0, cut); ctx.stroke();
+      ctx.strokeStyle = C.hand; ctx.lineWidth = 2.6; ctx.lineJoin = lane === 0 ? "miter" : "round"; ctx.miterLimit = 6; path((t, s) => res.H[s], 0, cut); ctx.stroke();
       if (end > cut) { ctx.strokeStyle = C.lost; ctx.globalAlpha = 0.7; ctx.lineWidth = 2; path((t, s) => res.H[s], cut, end); ctx.stroke(); ctx.globalAlpha = 1; }
       // this step's samples (and a short fading trail)
       if (prog < 1) for (let k = 0; k < 6; k++) { const s = sNow - k * 3; if (s < 0) break;
@@ -79,7 +93,7 @@
       if (lostNow) { const lx = X(res.lost / (S - 1)), ly = Y(res.H[res.lost]);          // where the object was dropped
         ctx.fillStyle = C.panel; ctx.strokeStyle = C.lost; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.arc(lx, ly, 6, 0, 7); ctx.fill(); ctx.stroke();
         ctx.beginPath(); ctx.moveTo(lx - 3.5, ly - 3.5); ctx.lineTo(lx + 3.5, ly + 3.5); ctx.moveTo(lx + 3.5, ly - 3.5); ctx.lineTo(lx - 3.5, ly + 3.5); ctx.stroke();
-        ctx.font = `11px ${mono}`; ctx.fillStyle = C.lost; ctx.textAlign = "center"; ctx.fillText("dropped", lx, ly - 11); }
+        ctx.font = `11px ${mono}`; ctx.fillStyle = C.lost; ctx.textAlign = "right"; ctx.fillStyle = C.panel; ctx.globalAlpha = 0.85; const tw2 = ctx.measureText("dropped").width; ctx.fillRect(lx - 11 - tw2 - 3, ly - 8, tw2 + 6, 15); ctx.globalAlpha = 1; ctx.fillStyle = C.lost; ctx.fillText("dropped", lx - 11, ly + 4); }
       if (prog < 1 || !lostNow) { ctx.lineWidth = 2.4; ctx.fillStyle = C.panel; ctx.strokeStyle = lostNow ? C.lost : C.hand; ctx.beginPath(); ctx.arc(hx, hy, 5, 0, 7); ctx.fill(); ctx.stroke(); }
       ctx.textAlign = "left"; ctx.font = `600 12px ${mono}`;
       ctx.textAlign = "left"; const done = prog >= 1 || lostNow, okTxt = W < 560 ? "kept" : "object kept", lostTxt = W < 560 ? "lost" : "object lost";
@@ -87,8 +101,7 @@
       ctx.fillText(!done ? "…" : lostNow ? lostTxt : okTxt, W - Rm + 10, y0 + laneH / 2 + 4);
       ctx.font = `11px ${mono}`; ctx.fillStyle = C.ink3; ctx.fillText(lane === 0 ? (W < 560 ? "random" : "random") : (W < 560 ? "bounded" : "in bounds"), W - Rm + 10, y0 + laneH / 2 - 12);
     }
-    const fewer = NEED[0] / NEED[1];
-    sumOut.innerHTML = `random needs <b>${NEED[0]}</b> samples per step, inside the model's bounds <b>${NEED[1]}</b>: ${fewer}× fewer in this toy`;
+    sumOut.innerHTML = `random samples need <b>${NEED[0]}</b> per step to keep the object; inside the model's bounds, <b>any</b> number keeps it`;
     if (!reduce && (now - t0) / 1000 > DUR + 1.6) t0 = now;
     if (onScreen) requestAnimationFrame(draw); else running = false;
   }

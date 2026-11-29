@@ -16,7 +16,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
 <script src="vision.js?v=20261129k" defer></script>
 <script src="vision-ot.js?v=20261129k" defer></script>
-<script src="vision-bounds.js?v=20261129c" defer></script>
+<script src="vision-bounds.js?v=20261129m" defer></script>
 </head>
 <body class="vision-page">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -141,7 +141,7 @@
           <p class="v-bd-sum" aria-live="polite"></p>
         </div>
         <div class="v-bd-leg" aria-hidden="true"><span><i style="border-top-style:dashed;border-color:var(--ink3)"></i>human reference</span><span><i style="border-top-style:dotted;border-color:var(--hand)"></i>what this hand needs</span><span><i style="border-color:var(--warm)"></i>bounds the model draws</span><span><i style="border-color:var(--hand);border-top-width:3px"></i>robot hand</span></div>
-        <figcaption>A schematic, not a result. The robot hand's own command differs from the human reference because of its morphology. Random samples around the reference only find it with many samples per step; a model that draws bounds where this hand should go, just ahead of it, needs only a few. With one sample, the model's guess alone, the toy hand still drifts: whether a real search can be dropped entirely is part of the question.</figcaption>
+        <figcaption>A schematic, not a result. The robot hand's own command differs from the human reference because of its morphology. Random samples around the reference only find it with many samples per step, and between them the hand drifts away and drops the object. A model that draws bounds where this hand should go, just ahead of it, keeps every sample close, so the grasp holds with only a few. How few, and whether the search can be dropped entirely, is the question.</figcaption>
       </figure>
     </article>
   </section>
