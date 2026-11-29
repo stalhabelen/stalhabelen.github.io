@@ -44,6 +44,7 @@
   function sizeUp() { dpr = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; Hc = W < 560 ? 330 : 380; cv.style.height = Hc + "px"; cv.width = Math.round(W * dpr); cv.height = Math.round(Hc * dpr); }
   const css = n => getComputedStyle(fig).getPropertyValue(n).trim();
   function draw(now) {
+    if (cv.clientWidth !== W || Math.min(2, devicePixelRatio || 1) !== dpr) sizeUp();   // follow the canvas's real size (window resize, zoom, late layout)
     const C = { ink2: css("--ink2"), ink: css("--ink"), ink3: css("--ink3"), rule: css("--rule"), warm: css("--warm"), lost: css("--lost"), hand: css("--hand"), panel: css("--panel") };
     const mono = getComputedStyle(fig).getPropertyValue("--mono") || "monospace";
     const prog = reduce ? 1 : Math.min(1, ((now - t0) / 1000) / DUR), sNow = Math.floor(prog * (S - 1));
@@ -110,6 +111,6 @@
   replay.addEventListener("click", () => { t0 = performance.now(); });
   let onScreen = false, running = false;
   new IntersectionObserver(es => { onScreen = es[0].isIntersecting; if (onScreen && !running) { running = true; requestAnimationFrame(draw); } }).observe(cv);
-  setN(+slider.value); sizeUp(); addEventListener("resize", sizeUp);
+  setN(+slider.value); sizeUp(); addEventListener("resize", sizeUp); if (window.ResizeObserver) new ResizeObserver(sizeUp).observe(fig);
   running = true; requestAnimationFrame(draw);
 })();
