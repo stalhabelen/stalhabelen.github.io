@@ -40,7 +40,7 @@
   const NEED = [firstOK(0), firstOK(1)];
   let N = 16, R = null, t0 = performance.now(), W = 0, Hc = 0, dpr = 1;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function setN(i) { N = NS[i]; R = [run(0, N), run(1, N)]; nOut.textContent = N === 1 ? "1 (goal)" : String(N); t0 = performance.now(); }
+  function setN(i) { N = NS[i]; R = [run(0, N), run(1, N)]; nOut.innerHTML = N === 1 ? `1 <b style="color:var(--warm);font-weight:600">★ goal</b>: the model's guess alone` : String(N); t0 = performance.now(); }
   function sizeUp() { dpr = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; Hc = W < 560 ? 330 : 380; cv.style.height = Hc + "px"; cv.width = Math.round(W * dpr); cv.height = Math.round(Hc * dpr); }
   const css = n => getComputedStyle(fig).getPropertyValue(n).trim();
   function draw(now) {
