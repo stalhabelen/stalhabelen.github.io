@@ -175,3 +175,8 @@
 @media(prefers-reduced-motion:reduce){.v-mod-net .flow path,.v-mod-net .tok rect,.v-mod-out .now{animation:none}.v-mod-out .c{animation:none;stroke-dashoffset:0}}
 .v-mod-o{font-size:14px;line-height:1.45;color:var(--ink2);margin-top:8px}
 .v-mod-o b{font-family:var(--mono);font-size:10.5px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);margin-right:4px}
+/* the model card's inputs: one per row, icon then label, so long labels fit the narrow column */
+.v-mod-in{grid-template-columns:1fr;gap:6px}
+.v-mod-in div{flex-direction:row;justify-content:flex-start;gap:10px;padding:6px 10px}
+.v-mod-in svg{flex:0 0 40px;width:40px;height:30px}
+.v-mod-in span{text-align:left;font-size:11px;line-height:1.35;overflow-wrap:anywhere}
