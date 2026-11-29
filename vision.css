@@ -185,7 +185,8 @@
 @media(max-width:860px){.v-flow-row{grid-template-columns:1fr}}
 
 /* ---- what the model does / how it learns */
-.v-rt{margin-top:30px}
+.v-rt{margin-top:30px;background:var(--panel2);border:1px solid var(--rule);border-radius:14px;padding:16px 18px 14px}   /* one card holding the whole diagram */
+.v-rt > figcaption{margin-top:14px}
 .v-rt-k{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin:0 0 10px}
 .v-rt-k:not(:first-child){margin-top:26px}
 .v-rt-row{display:grid;grid-template-columns:minmax(0,1fr) 20px minmax(0,.8fr) 20px minmax(0,1.1fr);gap:10px;align-items:center}
@@ -204,21 +205,32 @@
 .v-rt-out svg path.b{stroke:var(--ink2);opacity:.6}.v-rt-out svg path.c{stroke:var(--ink3);opacity:.5}
 .v-rt-arrow,.v-rt-plus{font-family:var(--mono);font-size:20px;color:var(--ink3);text-align:center}
 .v-rt-train{display:grid;grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr);gap:10px;align-items:center}
-@media(max-width:860px){.v-rt-row,.v-rt-train{grid-template-columns:1fr}.v-rt-arrow{transform:rotate(90deg)}}
+@media(max-width:560px){.v-rt-row,.v-rt-train{grid-template-columns:1fr}.v-rt-arrow{transform:rotate(90deg)}}
 .v-rt-hands{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:16px 0 4px}
 .v-rt-hands figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:2px}
 .v-rt-hands img{width:100%;height:auto;margin:0!important;border-radius:6px;background:#f3efe7}
 .v-rt-hands figcaption{font-family:var(--mono);font-size:9.5px;color:var(--ink3);text-align:center;white-space:nowrap}
 .v-rt-hands .q i{width:100%;aspect-ratio:300/228;display:grid;place-items:center;border:1.5px dashed var(--rule);border-radius:6px;font-style:normal;font-family:Georgia,serif;font-size:22px;color:var(--warm)}
 
-/* Question 3: the contact-print video (scrolls sideways on phones rather than shrinking five panels to nothing) */
+/* Question 2: the contact-print video, five across on wide screens, a 3 x 2 version (with the new hand) on narrow ones */
 .v-prints{min-width:0;max-width:100%}
-.v-prints-scroll{overflow-x:auto;scrollbar-width:thin;border-radius:10px;max-width:100%}
-.v-prints video{display:block;width:100%;min-width:720px;aspect-ratio:1600/620;border-radius:10px;border:1px solid var(--rule);background:#f3efe7}
+.v-prints video{display:block;width:100%;border-radius:10px;border:1px solid var(--rule);background:#f3efe7}
+.v-prints-wide{aspect-ratio:1600/620}
+.v-prints-grid{aspect-ratio:1200/1084;display:none!important}
+@media(max-width:760px){.v-prints-wide{display:none!important}.v-prints-grid{display:block!important}}
 .v-rt-card video.v-rt-spec{aspect-ratio:1920/576}
-/* the diagram when its columns stack: compact cards (picture left, words right), the five hands in one small row,
+/* medium widths: the row stays inputs -> model -> output, just tighter */
+@media(max-width:860px) and (min-width:561px){
+  .v-rt{padding:12px 12px 10px}.v-rt-row{gap:6px;grid-template-columns:minmax(0,1fr) 14px minmax(0,.75fr) 14px minmax(0,1fr)}
+  .v-rt-card b{font-size:14.5px}.v-rt-card > span:not(.v-rt-tag),.v-rt-model > span:not(.v-rt-tag){font-size:12.5px}
+  .v-rt-model b{font-size:16px}.v-rt-model em{font-size:9.5px}
+  .v-rt-hands figcaption{font-size:8.5px;white-space:normal;line-height:1.2}
+  .v-rt-arrow,.v-rt-plus{font-size:16px}
+}
+/* phones, where the row stacks: compact cards (picture left, words right), the five hands in one small row,
    so inputs, model and output fit about one phone screen */
-@media(max-width:860px){
+@media(max-width:560px){
+  .v-rt{padding:12px 10px 10px}
   .v-rt-row{gap:6px}
   .v-rt-arrow{font-size:16px;line-height:1}
   .v-rt-h{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);column-gap:12px;align-content:start;padding-top:26px}
