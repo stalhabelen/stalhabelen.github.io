@@ -216,11 +216,19 @@
 .v-prints-scroll{overflow-x:auto;scrollbar-width:thin;border-radius:10px;max-width:100%}
 .v-prints video{display:block;width:100%;min-width:720px;aspect-ratio:1600/620;border-radius:10px;border:1px solid var(--rule);background:#f3efe7}
 .v-rt-card video.v-rt-spec{aspect-ratio:1920/576}
-/* the diagram when its columns stack: inputs keep a modest height, the five hands sit in one row */
+/* the diagram when its columns stack: compact cards (picture left, words right), the five hands in one small row,
+   so inputs, model and output fit about one phone screen */
 @media(max-width:860px){
-  .v-rt-card > img{max-height:210px;object-fit:contain}
-  .v-rt-hands{grid-template-columns:repeat(5,minmax(0,1fr))}
-  .v-rt-hands figcaption{font-size:9px;white-space:normal;line-height:1.25}
-  .v-rt-hands .q i{font-size:18px}
+  .v-rt-row{gap:6px}
+  .v-rt-arrow{font-size:16px;line-height:1}
+  .v-rt-h{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);column-gap:12px;align-content:start;padding-top:26px}
+  .v-rt-h > img{grid-row:1/span 3;margin:0!important;align-self:start}
+  .v-rt-h > b,.v-rt-h > span:not(.v-rt-tag),.v-rt-h > svg{grid-column:2}
+  .v-rt-h > b{align-self:end}
+  .v-rt-card b{font-size:15px}
+  .v-rt-hands{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:14px 0 4px}
+  .v-rt-hands figcaption{font-size:8.5px;white-space:normal;line-height:1.2}
+  .v-rt-hands .q i{font-size:16px}
+  .v-rt-model{padding-top:24px}
+  .v-rt-model b{font-size:17px}
 }
-@media(max-width:480px){.v-rt-hands{grid-template-columns:repeat(3,minmax(0,1fr))}}
