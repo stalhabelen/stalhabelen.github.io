@@ -127,7 +127,7 @@
     });
     renderer.setScissorTest(false);
   }
-  const phases = [...root0.querySelectorAll(".v-ot-track li")]; let phaseOn = -1;
+  const phases = [...root0.querySelectorAll(".v-ot-steps li")]; let phaseOn = -1;
   function markPhase() { let k = 0; phases.forEach((li, i) => { if (t >= +li.dataset.t) k = i; }); if (k !== phaseOn) { phases.forEach((li, i) => li.classList.toggle("on", i === k)); phaseOn = k; } }
   function size() { renderer.setSize(stage.clientWidth, stage.clientHeight, false); dirty = true; }
   function tick(now) {

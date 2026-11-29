@@ -11,11 +11,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css?v=20261121-robot-data"/>
-<link rel="stylesheet" href="vision.css?v=20261129u"/>
+<link rel="stylesheet" href="vision.css?v=20261129v"/>
 <script src="site.js?v=20261018-sidebar" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
 <script src="vision.js?v=20261129k" defer></script>
-<script src="vision-ot.js?v=20261129l" defer></script>
+<script src="vision-ot.js?v=20261129m" defer></script>
 <script src="vision-bounds.js?v=20261129s" defer></script>
 </head>
 <body class="vision-page">
@@ -54,6 +54,7 @@
     <h2 class="section-label" id="idea-h">The idea</h2>
     <p class="v-lead">To make a robot hand follow a human, today the retargeter finds a good motion again for every new clip, sampling robot commands around the human reference. I want a model that has learned this from human data, how the hand coordinates its joints to move an object, and that guides the search instead of random sampling.</p>
     <figure class="v-fig v-ot" id="otDemo">
+      <ol class="v-ot-steps" aria-hidden="true"><li data-t="0">contacts</li><li data-t="1.6">IK</li><li data-t="2.6">slide</li><li data-t="6.6">placed</li></ol>
       <div class="v-ot-stage">
         <canvas aria-label="A recorded human hand holds an AirPods case; its contacts turn red. A robot hand starts at its IK pose in blue and slides along the case onto its own pose on those contacts. Pick a hand, drag to turn."></canvas>
         <div class="v-ot-grid" aria-hidden="true"></div>
@@ -66,8 +67,7 @@
       </div>
       <div class="v-ot-time">
         <button type="button" class="v-ot-play" aria-label="Play or pause">❚❚</button>
-        <div class="v-ot-track"><input type="range" min="0" max="1000" value="0" aria-label="Time">
-          <ol aria-hidden="true"><li data-t="0" style="left:0%;width:17.8%">contacts</li><li data-t="1.6" style="left:17.8%;width:11.1%">IK</li><li data-t="2.6" style="left:28.9%;width:44.4%">slide</li><li data-t="6.6" style="left:73.3%;width:26.7%">placed</li></ol></div>
+        <div class="v-ot-track"><input type="range" min="0" max="1000" value="0" aria-label="Time"></div>
       </div>
       <figcaption>A real recording, an AirPods case held in the fingers. The person's contacts turn red; each of four robot hands starts at its IK pose (blue) and slides along the case onto its own pose on those contacts, the way optimal transport carries them today. Each hand ends up positioned on the object in accordance with its own morphology: its finger lengths, joints and palm. The poses are where our retargeter's commands settle each hand in physics. Optimal transport gives where each hand touches; I want the model to also give how it moves there, for any hand, including one it has never seen.</figcaption>
     </figure>
