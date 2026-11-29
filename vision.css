@@ -105,11 +105,12 @@
 .v-ot-play{flex:0 0 34px;height:34px;border-radius:50%;border:1px solid var(--rule);background:var(--panel);color:var(--ink);font-size:12px;line-height:1}
 .v-ot-track{flex:1;position:relative;padding-top:6px}
 .v-ot-track input{width:100%;accent-color:var(--warm)}
-.v-ot-track ol{list-style:none;position:relative;height:16px;margin-top:2px}
-.v-ot-track li:last-child{transform:translateX(-100%);left:100%!important}
-.v-ot-track li{position:absolute;top:0;font-family:var(--mono);font-size:10.5px;color:var(--ink3);white-space:nowrap}
+.v-ot-track ol{list-style:none;position:relative;height:18px;margin:2px 0 0;padding:0}
+.v-ot-track li{position:absolute;top:0;box-sizing:border-box;padding-top:3px;border-left:1px solid var(--rule);text-align:center;overflow:hidden;font-family:var(--mono);font-size:10.5px;color:var(--ink3);white-space:nowrap;transition:color .2s}
+.v-ot-track li:first-child{border-left:0}
+.v-ot-track li.on{color:var(--ink);font-weight:600}
 .v-ot.no-gl .v-ot-stage{background:var(--panel2) url(assets/vision/hands_ot.jpg) center/contain no-repeat}
-@media(max-width:640px){.v-ot-stage{aspect-ratio:4/3}.v-ot-lab b{font-size:20px}.v-ot-track li:nth-child(2){display:none}}
+@media(max-width:640px){.v-ot-stage{aspect-ratio:4/3}.v-ot-lab b{font-size:20px}.v-ot-track li{font-size:9.5px}}
 .v-ot-grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);pointer-events:none}
 .v-ot-cell{position:relative;padding:10px 12px;border-right:1px solid var(--rule2);border-bottom:1px solid var(--rule2);display:flex;flex-direction:column;gap:1px}
 .v-ot-cell b{font-weight:500;font-size:17px;color:var(--ink);line-height:1.2}

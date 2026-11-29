@@ -127,11 +127,13 @@
     });
     renderer.setScissorTest(false);
   }
+  const phases = [...root0.querySelectorAll(".v-ot-track li")]; let phaseOn = -1;
+  function markPhase() { let k = 0; phases.forEach((li, i) => { if (t >= +li.dataset.t) k = i; }); if (k !== phaseOn) { phases.forEach((li, i) => li.classList.toggle("on", i === k)); phaseOn = k; } }
   function size() { renderer.setSize(stage.clientWidth, stage.clientHeight, false); dirty = true; }
   function tick(now) {
     const dt = Math.min(0.1, (now - last) / 1000); last = now;
     if (playing && visible) { t += dt; if (t > TOTAL + 1.2) t = 0; slider.value = String(Math.round(Math.min(1, t / TOTAL) * 1000)); dirty = true; }
-    if (dirty && visible) { draw(); dirty = false; }
+    if (dirty && visible) { markPhase(); draw(); dirty = false; }
     requestAnimationFrame(tick);
   }
   slider.addEventListener("input", () => { t = (+slider.value / 1000) * TOTAL; playing = false; playBtn.setAttribute("aria-pressed", "false"); playBtn.textContent = "▶"; dirty = true; });
