@@ -261,3 +261,4 @@
 .v-bd-star{display:inline-block;color:var(--warm);font-size:30px;line-height:0;vertical-align:-6px;margin:0 3px 0 4px;animation:vBdStar 1.4s ease-in-out infinite;text-shadow:0 0 10px color-mix(in srgb,var(--warm) 60%,transparent)}
 @keyframes vBdStar{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.45);opacity:.35}}
 @media(prefers-reduced-motion:reduce){.v-bd-star{animation:none}}
+.v-fig > figcaption{font-style:italic}   /* figure captions read as captions */
