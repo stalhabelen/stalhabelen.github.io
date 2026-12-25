@@ -1,7 +1,7 @@
 /* Interactive contact transport on a real recording (an AirPods case held in the fingers, frame 60): the person's
    contacts turn red, a robot hand starts at its IK pose (blue) and slides along the case onto its own pose on those
    contacts. Hands: Wuji 1, Wuji 2.2, Ruka, Inspire (the pose each settles into in physics under our retargeter's
-   commands). Drag to turn, wheel or pinch to zoom, the slider scrubs the story, the step buttons jump to each phase.
+   commands). Drag to turn, wheel or pinch to zoom, the slider scrubs the story, the picker switches hands.
    Data: assets/vision/ot/ap_<hand>.json + .bin (meshes and poses; ap_wuji also holds the object, the human hand and
    the print). three.js r128. */
 (function () {
@@ -14,19 +14,12 @@
   const COLOR = { wuji: 0x7d8590, wuji2: 0x9aa1ab, ruka: 0x3d4148, inspire: 0xe4e2dc };
   const TIPS = { wuji: /^right_finger\d_link4$/, wuji2: /^r_.*_tip_sensor_frame$/, ruka: /^right_.._ds$/, inspire: /^right_R_.._L2$/ };
   const TOTAL = 9, ease = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x), lin = c => new T.Color(c).convertSRGBToLinear();
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const narrow = matchMedia("(max-width: 760px)");
+  const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   function arr(buf, L) { const n = L.shape.reduce((a, b) => a * b, 1); const C = { uint32: Uint32Array, float32: Float32Array }[L.dtype]; return new C(buf, L.offset, n); }
-  async function load(name) {
-    const base = "assets/vision/ot/ap_" + name;
-    const [meta, mesh] = await Promise.all([fetch(base + ".json"), fetch(base + ".bin")]);
-    if (!meta.ok || !mesh.ok) throw new Error("Could not load hand model " + name);
-    return Promise.all([meta.json(), mesh.arrayBuffer()]);
-  }
+  const cache = {};
+  const load = n => cache[n] || (cache[n] = Promise.all([fetch(`assets/vision/ot/ap_${n}.json`).then(r => r.json()), fetch(`assets/vision/ot/ap_${n}.bin`).then(r => r.arrayBuffer())]));
 
-  let renderer;
-  try { renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true }); }
-  catch { return; } // Keep the poster on devices without WebGL.
+  const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); renderer.outputEncoding = T.sRGBEncoding;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap; renderer.setClearColor(0x000000, 0);
   const scene = new T.Scene(), camera = new T.PerspectiveCamera(28, 1.6, 0.005, 20);
@@ -39,7 +32,7 @@
 
   let S = null;            // the shared scene: object, print, human
   const H = {};            // per robot hand: meshes and poses
-  let t = 6.6, playing = !reduced.matches, yaw = 0, pitch = 0, zoom = 1, last = performance.now(), visible = false, dirty = true;
+  let t = 0, playing = !reduce, yaw = 0, pitch = 0, zoom = 1, last = performance.now(), visible = false, dirty = true;
 
   function buildShared([m0, b0]) {
     const L0 = m0.layout, oi = m0.body.indexOf("object"), om = m0.mesh[oi];
@@ -89,7 +82,7 @@
   let extra = [];
   const PANELS = ["human", "wuji", "wuji2", "ruka", "inspire", "new"];
   const cells = PANELS.map(h => { const c = document.createElement("div"); c.className = "v-ot-cell" + (h === "new" ? " v-ot-new" : "");
-    c.innerHTML = h === "new" ? `<b>Unseen hand</b><span>Can the grasp transfer?</span><i>?</i>` : `<b>${NAMES[h]}</b><span></span>`; gridEl.appendChild(c); return c; });
+    c.innerHTML = h === "new" ? `<b>A new hand</b><span>same contacts, never trained on</span><i>?</i>` : `<b>${NAMES[h]}</b><span></span>`; gridEl.appendChild(c); return c; });
   function handState(name, on) {
     const h = H[name]; if (!h) return;
     const e = ease((t - 2.6) / 4.0), vis = on && t >= 1.6;
@@ -110,20 +103,15 @@
         if (p.length > 1 && p[0].distanceTo(p[p.length - 1]) > 0.0015) { const x = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(p), 24, 0.0009, 6, false), GREEN); x.renderOrder = 12; root.add(x); extra.push(x); h.extra.push(x); }
         const d = new T.Mesh(new T.SphereGeometry(t > 6.6 ? 0.0024 : 0.0017, 14, 10), t > 6.6 ? DOT : GREEN); d.position.copy(p[p.length - 1]); d.renderOrder = 13; root.add(d); extra.push(d); h.extra.push(d); });
     });
-    const sub = name => name === "human" ? "Recorded grasp" : t < 1.6 ? "Human contacts" :
-      t < 2.6 ? "Initial pose" : t < 6.6 ? "Aligning" : "Simulated grasp";
-    PANELS.forEach((p, i) => {
-      if (p === "new") return;
-      const sp = cells[i].querySelector("span");
-      if (sp.textContent !== sub(p)) sp.textContent = sub(p);
-    });
+    const sub = name => name === "human" ? (t < 1.6 ? "the recording" : "the person's contacts, in red")
+      : !H[name] ? "loading…" : t < 1.6 ? "the person's contacts" : t < 2.6 ? "the IK pose" : t < 6.6 ? "<em>predicted</em>: sliding onto them" : "<em>predicted</em>: placed by its morphology";
+    PANELS.forEach((p, i) => { const sp = cells[i].querySelector("span"); if (p !== "new") sp.innerHTML = sub(p); });
     // one camera for every panel: the side that shows most of the print past the hand, turned by the reader's drag
-    const W = stage.clientWidth, Hh = stage.clientHeight, cols = narrow.matches ? 2 : 3, rows = Math.ceil(PANELS.length / cols), pw = W / cols, ph = Hh / rows;
+    const W = stage.clientWidth, Hh = stage.clientHeight, cols = W < 600 ? 2 : 3, rows = Math.ceil(PANELS.length / cols), pw = W / cols, ph = Hh / rows;
     gridEl.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
-    // Leave room for the hand name above and to the left of each grasp.
-    camera.setViewOffset(pw, ph, -0.10 * pw, -0.085 * ph, pw, ph);
-    const r = 0.338 * zoom, base = new T.Vector3(-0.855, 0.439, 0.275).normalize();
-    const d = base.clone().applyAxisAngle(new T.Vector3(0, 0, 1), yaw - 0.25 + 0.5 * Math.min(1, t / TOTAL));
+    camera.aspect = pw / ph; camera.updateProjectionMatrix();
+    const r = 0.3 * zoom, base = new T.Vector3(-0.855, 0.439, 0.275).normalize();
+    const d = base.clone().applyAxisAngle(new T.Vector3(0, 0, 1), yaw - 0.25 + 0.5 * (t / TOTAL) * (playing ? 1 : 0));
     const side = new T.Vector3(0, 0, 1).cross(d).normalize(); d.applyAxisAngle(side, pitch).normalize();
     camera.position.copy(S.look).add(toThree(d).multiplyScalar(r)); camera.lookAt(S.look);
     key.target.position.copy(S.look); key.position.copy(S.look).add(new T.Vector3(-0.3, 1.6, 0.45));
@@ -139,51 +127,17 @@
     });
     renderer.setScissorTest(false);
   }
-  const phases = [...root0.querySelectorAll(".v-ot-steps li")];
-  let phaseOn = -1;
-  function markPhase() {
-    const k = phases.filter(li => t >= Number(li.dataset.t)).length - 1;
-    if (k === phaseOn) return;
-    phases.forEach((li, i) => {
-      li.classList.toggle("on", i === k);
-      const button = li.querySelector("button");
-      if (i === k) button.setAttribute("aria-current", "step");
-      else button.removeAttribute("aria-current");
-    });
-    slider.setAttribute("aria-valuetext", phases[k].textContent);
-    phaseOn = k;
-  }
-  function setPlaying(on) {
-    playing = on;
-    playBtn.setAttribute("aria-label", on ? "Pause animation" : "Play animation");
-    playBtn.textContent = on ? "❚❚" : "▶";
-  }
-  function seek(time) {
-    t = time;
-    slider.value = String(Math.round(Math.min(1, t / TOTAL) * Number(slider.max)));
-    dirty = true;
-  }
+  const phases = [...root0.querySelectorAll(".v-ot-steps li")]; let phaseOn = -1;
+  function markPhase() { let k = 0; phases.forEach((li, i) => { if (t >= +li.dataset.t) k = i; }); if (k !== phaseOn) { phases.forEach((li, i) => li.classList.toggle("on", i === k)); phaseOn = k; } }
   function size() { renderer.setSize(stage.clientWidth, stage.clientHeight, false); dirty = true; }
   function tick(now) {
     const dt = Math.min(0.1, (now - last) / 1000); last = now;
-    if (playing && visible) seek(t + dt > TOTAL + 1.2 ? 0 : t + dt);
+    if (playing && visible) { t += dt; if (t > TOTAL + 1.2) t = 0; slider.value = String(Math.round(Math.min(1, t / TOTAL) * 1000)); dirty = true; }
     if (dirty && visible) { markPhase(); draw(); dirty = false; }
     requestAnimationFrame(tick);
   }
-  slider.addEventListener("input", () => {
-    setPlaying(false);
-    seek(Number(slider.value) / Number(slider.max) * TOTAL);
-  });
-  const poses = [1.5, 2.5, 4.6, 7.1];
-  phases.forEach((li, i) => li.querySelector("button").addEventListener("click", () => {
-    setPlaying(false);
-    seek(poses[i]);
-  }));
-  playBtn.addEventListener("click", () => {
-    if (!playing && t >= TOTAL) seek(0);
-    setPlaying(!playing);
-  });
-  reduced.addEventListener("change", () => { if (reduced.matches) setPlaying(false); });
+  slider.addEventListener("input", () => { t = (+slider.value / 1000) * TOTAL; playing = false; playBtn.setAttribute("aria-pressed", "false"); playBtn.textContent = "▶"; dirty = true; });
+  playBtn.addEventListener("click", () => { playing = !playing; if (playing && t >= TOTAL) t = 0; playBtn.setAttribute("aria-pressed", String(playing)); playBtn.textContent = playing ? "❚❚" : "▶"; });
   humanBox.addEventListener("change", () => { dirty = true; });
   // drag to turn, wheel / pinch to zoom
   let drag = null;
@@ -195,16 +149,8 @@
     e.preventDefault(); zoom = Math.max(0.55, Math.min(2.2, zoom * Math.exp(e.deltaY * 0.0012))); dirty = true; }, { passive: false });
   new ResizeObserver(size).observe(stage);
   new IntersectionObserver(es => { visible = es[0].isIntersecting; dirty = true; }, { threshold: 0.05 }).observe(stage);
-  setPlaying(playing);
-  seek(t);
-  const hands = Object.keys(COLOR);
-  Promise.all(hands.map(load)).then(models => {
-    buildShared(models[0]);
-    models.forEach((model, i) => buildHand(hands[i], model));
-    size();
-    markPhase();
-    draw();
-    root0.classList.add("ready");
-    requestAnimationFrame(tick);
-  }).catch(error => { console.error(error); renderer.dispose(); });
+  playBtn.textContent = playing ? "❚❚" : "▶"; playBtn.setAttribute("aria-pressed", String(playing));
+  load("wuji").then(d => { buildShared(d); buildHand("wuji", d); size(); root0.classList.add("ready"); dirty = true; requestAnimationFrame(tick);
+      return Promise.all(["wuji2", "ruka", "inspire"].map(n => load(n).then(x => { buildHand(n, x); dirty = true; }))); })
+    .catch(e => { console.error(e); root0.classList.add("no-gl"); });
 })();

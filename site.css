@@ -302,6 +302,28 @@ code{font-family:var(--mono);font-size:.85em}
   .brand{font-size:11px}
   .nav{gap:7px}
 }
+/* Graduate direction keeps its original navigation and inline theme icon. */
+.vision-page .nav-cv{color:var(--ink)}
+.vision-page .theme-btn{padding:2px 4px;min-width:28px;min-height:32px;font:21px/1 var(--serif);color:var(--ink2)}
+.vision-page .theme-btn::before{content:none}
+.vision-page .theme-btn[aria-pressed="true"]{transform:rotate(180deg)}
+.vision-page .tagline{text-wrap:wrap}
+@media(max-width:760px){
+  .vision-page .site-header{padding-top:22px;margin-bottom:36px}
+  .vision-page .topbar{align-items:flex-start;flex-direction:column;gap:15px;margin-bottom:40px;padding-bottom:18px}
+  .vision-page .nav{width:100%;gap:10px 19px}
+  .vision-page .nav a,.vision-page .nav-more>summary{min-height:auto}
+  .vision-page .nav a{display:block}
+  .vision-page .theme-btn{position:absolute;top:2px;right:0;padding:0 2px}
+}
+@media(max-width:520px){
+  .vision-page .wrapper{padding:0 22px}
+  .vision-page .brand{font-size:14px}
+  .vision-page .nav{gap:7px 12px}
+  .vision-page .nav-more>summary{gap:6px}
+  .vision-page .theme-btn{font-size:19px}
+  .vision-page h1{font-size:39px;letter-spacing:-1.3px}
+}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}

@@ -1,27 +1,16 @@
-/* Keep demonstrations quiet off screen and respect manual pauses. */
+/* Research direction page: the robot-hand strip's object picker, and videos that play only while on screen. */
 (function () {
-  if (!("IntersectionObserver" in window)) return;
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const visible = new Set(), paused = new WeakSet();
-  function sync(video) {
-    if (document.hidden || !visible.has(video) || reduced.matches) video.pause();
-    else if (!paused.has(video)) video.play().catch(() => {});
-  }
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (entry.intersectionRatio >= 0.15) visible.add(entry.target);
-      else visible.delete(entry.target);
-      sync(entry.target);
-    }
-  }, {threshold: 0.15});
-  document.querySelectorAll("main video").forEach(video => {
-    video.muted = true;
-    video.addEventListener("pause", () => {
-      if (visible.has(video) && !document.hidden && !reduced.matches) paused.add(video);
-    });
-    video.addEventListener("play", () => paused.delete(video));
-    observer.observe(video);
-  });
-  document.addEventListener("visibilitychange", () => visible.forEach(sync));
-  reduced.addEventListener("change", () => visible.forEach(sync));
+  const hv = document.getElementById("handsVid");
+  if (hv) document.querySelectorAll(".v-pick button").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(".v-pick button").forEach(o => o.setAttribute("aria-pressed", String(o === b)));
+    hv.poster = `assets/vision/hands_${b.dataset.v}.jpg`;
+    hv.src = `assets/vision/hands_${b.dataset.v}.mp4`;
+    hv.play().catch(() => {});
+  }));
+  const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting && !reduce) v.play().catch(() => {}); else v.pause();
+  }), { threshold: 0.2 });
+  document.querySelectorAll("main video").forEach(v => { if (reduce) v.removeAttribute("autoplay"); io.observe(v); });
 })();

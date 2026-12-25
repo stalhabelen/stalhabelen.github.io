@@ -36,28 +36,21 @@
       lost = k; }
     return { H: D, lost };
   }
+  const firstOK = lane => NS.find(n => run(lane, n).lost < 0);
+  const NEED = [firstOK(0), firstOK(1)];
   let N = 16, R = null, t0 = performance.now(), W = 0, Hc = 0, dpr = 1;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function setN(i) {
-    N = NS[i];
-    R = [run(0, N), run(1, N)];
-    nOut.innerHTML = N === 1 ? `1 <span class="v-bd-star" aria-hidden="true">★</span><b class="v-bd-goal">goal</b> · prediction only` : String(N);
-    slider.setAttribute("aria-valuetext", N === 1 ? "1 sample per step" : N + " samples per step");
-    sumOut.textContent = R[0].lost < 0
-      ? "In this illustration, both searches keep the object."
-      : "In this illustration, only the guided search keeps the object.";
-    t0 = performance.now();
-  }
+  function setN(i) { N = NS[i]; R = [run(0, N), run(1, N)]; nOut.innerHTML = N === 1 ? `1 <span class="v-bd-star" aria-hidden="true">★</span><b class="v-bd-goal">goal</b>: the model's guess alone` : String(N); t0 = performance.now(); }
   function sizeUp() { dpr = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; Hc = W < 560 ? 330 : 380; cv.style.height = Hc + "px"; cv.width = Math.round(W * dpr); cv.height = Math.round(Hc * dpr); }
   const css = n => getComputedStyle(fig).getPropertyValue(n).trim();
   function draw(now) {
     if (cv.clientWidth !== W || Math.min(2, devicePixelRatio || 1) !== dpr) sizeUp();   // follow the canvas's real size (window resize, zoom, late layout)
     const C = { ink2: css("--ink2"), ink: css("--ink"), ink3: css("--ink3"), rule: css("--rule"), warm: css("--warm"), lost: css("--lost"), hand: css("--hand"), panel: css("--panel") };
     const mono = getComputedStyle(fig).getPropertyValue("--mono") || "monospace";
-    const prog = reduce ? 1 : Math.max(0, Math.min(1, (now - t0) / 1000 / DUR)), sNow = Math.floor(prog * (S - 1));
+    const prog = reduce ? 1 : Math.min(1, ((now - t0) / 1000) / DUR), sNow = Math.floor(prog * (S - 1));
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, Hc);
     const L = W < 560 ? 8 : 14, Rm = W < 560 ? 64 : 96, top = 30, laneH = (Hc - top - 10) / 2;
-    const X = t => L + t * (W - L - Rm), lo = -0.23, hi = 0.95;
+    const X = t => L + t * (W - L - Rm), lo = 0.0, hi = 0.95;
     // phases
     ctx.font = `11px ${mono}`; ctx.fillStyle = C.ink3; ctx.textAlign = "center";
     [["grasp", 0.15], ["move", 0.5], ["drop", 0.85]].forEach(([n, t]) => ctx.fillText(n, X(t), 16));
@@ -109,6 +102,7 @@
       ctx.fillText(!done ? "…" : lostNow ? lostTxt : okTxt, W - Rm + 10, y0 + laneH / 2 + 4);
       ctx.font = `11px ${mono}`; ctx.fillStyle = C.ink3; ctx.fillText(lane === 0 ? (W < 560 ? "random" : "random") : (W < 560 ? "bounded" : "in bounds"), W - Rm + 10, y0 + laneH / 2 - 12);
     }
+    sumOut.innerHTML = `random samples need <b>${NEED[0]}</b> per step to keep the object; inside the model's bounds, <b>any</b> number keeps it`;
     if (!reduce && (now - t0) / 1000 > DUR + 1.6) t0 = now;
     if (onScreen) requestAnimationFrame(draw); else running = false;
   }
