@@ -10,9 +10,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=20261121-robot-data"/>
-<link rel="stylesheet" href="academic-home.css?v=20261110-lira"/>
-<script src="site.js?v=20261018-sidebar" defer></script>
+<link rel="stylesheet" href="site.css?v=responsive-3"/>
+<link rel="stylesheet" href="academic-home.css?v=advisors-1"/>
+<script src="site.js?v=responsive-2" defer></script>
 </head>
 <body class="home-page academic-home">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -23,16 +23,17 @@
     <a class="brand" href="index.html">S. T. Belen<span aria-hidden="true">.</span></a>
     <nav class="nav" aria-label="Main navigation">
       <a href="projects.html">projects</a>
-      <a class="nav-cv" href="CV_Suleyman_Talha_Belen.pdf" target="_blank" rel="noreferrer" aria-label="Open CV as PDF">CV <span aria-hidden="true">↗</span></a>
       <details class="nav-more">
         <summary aria-controls="more-links">more <span aria-hidden="true">▾</span></summary>
         <div class="nav-more-links" id="more-links">
           <a href="index.html#about">about</a>
+          <a href="CV_Suleyman_Talha_Belen.pdf" target="_blank" rel="noreferrer" aria-label="Open CV as PDF in a new tab">CV <span aria-hidden="true">↗</span></a>
           <a href="graduate-direction.html">Graduate direction</a>
           <a href="ideas.html">ideas</a>
           <a href="recommendations.html">recommendations</a>
         </div>
       </details>
+      <button class="theme-btn" type="button" id="themeBtn" aria-label="Switch to dark theme" aria-pressed="false"><span data-theme-label>Dark mode</span></button>
     </nav>
   </div>
   </header>
@@ -58,9 +59,7 @@
       <a class="social-link icon-only" href="https://x.com/stalhabelen" target="_blank" rel="noreferrer" aria-label="X profile" title="X">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z"/></svg>
       </a>
-      <a class="social-link" href="CV_Suleyman_Talha_Belen.pdf" target="_blank" rel="noreferrer" aria-label="Open CV as PDF"><span>CV <span aria-hidden="true">↗</span></span></a>
     </div>
-    <button class="theme-btn profile-theme" type="button" id="themeBtn" aria-label="Switch to dark theme" aria-pressed="false"><span data-theme-icon aria-hidden="true">◐</span><span data-theme-label>Dark mode</span></button>
     </aside>
   <main id="main">
   <section id="about" aria-label="About">
@@ -68,43 +67,59 @@
       <p>Hi, I’m Talha — an EEE student at <strong>Bilkent University</strong> working at the intersection of robot learning, computer vision, and optimization. I’m particularly interested in how robots can learn to use their hands by watching us use ours.</p>
       <p>At <strong>NYU CILVR</strong>, I work with <strong><em><a href="https://www.lerrelpinto.com" target="_blank" rel="noreferrer">Lerrel Pinto</a></em></strong> on object-centric world models and physics-based retargeting for dexterous manipulation. At Bilkent’s <strong>LiRA Lab</strong>, I lead a project with <strong><em><a href="https://oz-oguz.github.io/" target="_blank" rel="noreferrer">Ozgur S. Oguz</a></em></strong> on turning noisy human videos into physically reliable robot training data.</p>
       <p>Previously, I contributed to <strong>CVXPY</strong> at <strong>Stanford</strong> on disciplined nonlinear programming. I’ve also been a visiting student at <strong>UC Berkeley</strong> and <strong>Stanford</strong>.</p>
+      <p>Can we learn low-level robot commands from human hand–object interactions to make policy learning easier? <a href="graduate-direction.html">Graduate&nbsp;direction&nbsp;<span aria-hidden="true">↗</span></a></p>
     </div>
   </section>
 
   <section id="featured-project">
     <div class="section-heading"><h2 class="section-label">Selected projects</h2><a href="projects.html">All projects <span aria-hidden="true">↗</span></a></div>
     <div class="research-list">
-    <div class="entry project-teaser">
-      <div class="entry-thumb teaser-thumb"><video controls muted loop playsinline preload="none" poster="assets/upcoming-project-blurred.jpg?v=3" data-src="assets/upcoming-project-blurred.mp4?v=3" aria-label="Blurred preview of an upcoming robotics project"></video></div>
+    <div class="entry" id="foretargeting">
+      <div class="entry-thumb project-film">
+        <video muted loop playsinline preload="none" poster="assets/foretargeting.jpg?v=2" data-src="assets/foretargeting.mp4?v=closing-1" aria-label="SIM labels the apple simulation and the animated illustrations of writing and book handling. REAL shows robot trials at 3× speed. The robot handles an apple and a bowl, writes on a whiteboard, and pulls a book from a row. The camera pulls back to reveal the project credits."></video>
+        <button class="film-toggle" type="button" aria-label="Play Foretargeting preview" hidden></button>
+      </div>
       <div>
-        <h3 class="entry-title"><span class="project-name">about: retargeting - wm - bc's - sim2real 🚀</span></h3>
-        <p class="project-authors" aria-label="Project authors; other collaborators to be announced">
-          <span class="redacted-detail" style="--redacted-width:10ch" aria-hidden="true"></span>
-          <span class="project-author"><strong>Suleyman Talha Belen</strong><sup>1</sup><span class="project-author-role">Co-first author</span></span>
-          <span class="redacted-detail" style="--redacted-width:8ch" aria-hidden="true"></span>
-          <span class="redacted-detail" style="--redacted-width:11ch" aria-hidden="true"></span>
-          <span class="redacted-detail" style="--redacted-width:9ch" aria-hidden="true"></span>
-          <span class="redacted-detail" style="--redacted-width:10ch" aria-hidden="true"></span>
-          <span class="redacted-detail" style="--redacted-width:13ch" aria-hidden="true"></span>
-          <span class="redacted-detail" style="--redacted-width:9ch" aria-hidden="true"></span>
-          <span class="redacted-detail" style="--redacted-width:10ch" aria-hidden="true"></span>
-          <span class="redacted-detail" style="--redacted-width:11ch" aria-hidden="true"></span>
+        <h3 class="entry-title"><span class="project-name">Dexterous Foretargeting from Human Videos</span></h3>
+        <p class="project-authors">
+          <a href="https://irmakguzey.github.io" target="_blank" rel="noreferrer">Irmak&nbsp;Guzey</a><sup>*</sup>,
+          <strong><a href="https://stalhabelen.github.io" target="_blank" rel="noreferrer">Suleyman&nbsp;Talha&nbsp;Belen</a><sup>*</sup></strong>,
+          <a href="https://www.linkedin.com/in/kelly-lee-90a039260" target="_blank" rel="noreferrer">Kelly&nbsp;Lee</a>,
+          <a href="https://zichengteng.github.io" target="_blank" rel="noreferrer">Zicheng&nbsp;Teng</a>,
+          <a href="https://billy-yibo-yan.github.io" target="_blank" rel="noreferrer">Billy&nbsp;Yan</a>,
+          <a href="https://www.linkedin.com/in/blake-chang1313" target="_blank" rel="noreferrer">Blake&nbsp;Chang</a>,
+          <a href="https://kevinywu.github.io" target="_blank" rel="noreferrer">Kevin&nbsp;Yuanbo&nbsp;Wu</a>,
+          <a href="https://nicklashansen.github.io" target="_blank" rel="noreferrer">Nicklas&nbsp;Hansen</a>,
+          <a href="https://www.lerrelpinto.com" target="_blank" rel="noreferrer">Lerrel&nbsp;Pinto</a>,
+          <a href="https://sherryy.github.io" target="_blank" rel="noreferrer">Sherry&nbsp;Yang</a>,
+          <a href="https://ruoshiliu.github.io" target="_blank" rel="noreferrer">Ruoshi&nbsp;Liu</a><sup>†</sup>,
+          <a href="https://homangab.github.io" target="_blank" rel="noreferrer">Homanga&nbsp;Bharadhwaj</a><sup>†</sup>
         </p>
-        <p class="project-affiliations" aria-label="Author affiliations; other institutions to be announced">
-          <span class="project-affiliation"><sup>1</sup> New York University</span> ·
-          <span class="redacted-detail" style="--redacted-width:20ch" aria-hidden="true"></span> ·
-          <span class="redacted-detail" style="--redacted-width:19ch" aria-hidden="true"></span>
-        </p>
-        <div class="entry-desc">An upcoming project connecting world models, retargeting, and behavior cloning for sim-to-real dexterous manipulation.</div>
-        <div class="entry-links"><span class="status">Coming soon</span></div>
+        <p class="project-credits"><span>* First authors</span> <span>† Equal advising</span></p>
+        <div class="project-affiliations">
+          <img class="wordmark" src="assets/affiliations/nyu.svg" alt="New York University" width="120" height="21">
+          <img class="wordmark" src="assets/affiliations/umd.svg" alt="University of Maryland, College Park" width="95" height="19">
+          <img class="wordmark" src="assets/affiliations/jhu.svg" alt="Johns Hopkins University" width="128" height="22">
+        </div>
+        <div class="entry-desc">Our model learns from human videos to predict an object’s intended motion. We then use model predictive control to find the forces a robot hand needs to reproduce it.</div>
       </div>
     </div>
-    <div class="entry robot-data-project" id="robot-data-project">
-      <div class="entry-thumb"><video controls muted loop playsinline preload="none" poster="assets/robot-data-blurred.jpg" data-src="assets/robot-data-blurred.mp4" aria-label="Blurred preview of physically reliable robot data generation"></video></div>
+    <div class="entry" id="robot-data-project">
+      <div class="entry-thumb project-film">
+        <video muted loop playsinline preload="none" poster="assets/pix2dex.jpg?v=estimation-1" data-src="assets/pix2dex.mp4?v=estimation-1" aria-label="A person passes a marker and a charger between hands. The RGB video on the left and the estimated hand and object motion on the right play in sync."></video>
+        <button class="film-toggle" type="button" aria-label="Play Pix2Dex preview" hidden></button>
+      </div>
       <div>
-        <h3 class="entry-title"><span class="project-name">Physically reliable robot data</span></h3>
+        <h3 class="entry-title"><span class="project-name">Pix2Dex: From Pixels to Physically Consistent Dexterity</span></h3>
+        <p class="project-authors">
+          <strong><a href="https://stalhabelen.github.io" target="_blank" rel="noreferrer">Suleyman&nbsp;Talha&nbsp;Belen</a></strong><span class="author-comma">,</span>
+          <a href="https://ecekun.github.io/" target="_blank" rel="noreferrer">Ece&nbsp;Kunduracioglu</a>,
+          <a href="https://oz-oguz.github.io/" target="_blank" rel="noreferrer">Ozgur&nbsp;S.&nbsp;Oguz</a>
+        </p>
+        <div class="project-affiliations bilkent-affiliation">
+          <img src="assets/affiliations/bilkent-university.png" alt="Bilkent University" width="140" height="30">
+        </div>
         <div class="entry-desc">Leading a project on turning low-quality human videos into physically reliable robot data: hands and objects estimated from a single RGB video are too noisy for a robot to imitate, and we are building a learned model that makes them obey physics in simulation.</div>
-        <div class="entry-links"><span class="status">Coming soon</span></div>
       </div>
     </div>
     <div class="entry">
@@ -127,12 +142,10 @@
     <div class="entry logo-entry">
       <div class="entry-thumb logo-nyu"><img src="nyu.png" alt="NYU CILVR" loading="lazy" decoding="async"></div>
       <div>
-        <h3 class="entry-title">UG Research Intern — Robotics, NYU CILVR</h3>
+        <h3 class="entry-title">Research Intern — Robotics, NYU CILVR</h3>
         <div class="entry-tag">Robot Learning · World Models · Dexterous Manipulation</div>
-        <div class="entry-meta"><b>Jan 2026 – Present · Currently remote</b> · On-site at NYU: Aug–Oct 2026</div>
-        <div class="entry-meta">Advised by <a href="https://www.lerrelpinto.com" target="_blank" rel="noreferrer">Lerrel Pinto</a></div>
+        <div class="entry-meta"><b>Jan 2026 – Present · Currently remote</b> · <span>On-site at NYU: Aug–Oct 2026</span> · <span>Advised by <a href="https://www.lerrelpinto.com" target="_blank" rel="noreferrer">Lerrel Pinto</a></span></div>
         <div class="entry-desc">Working on teaching dexterous robot hands from egocentric human video and generated simulation data. My research combines two complementary directions: building object-centric world models that predict how objects move under human hands, and developing a physics-based retargeting optimizer that translates those predictions into motions a robot hand can execute.</div>
-        <div class="entry-desc">Physics-based optimization connects predicted object motion with physically feasible robot-hand trajectories and real-robot rollouts.</div>
       </div>
     </div>
 
@@ -142,7 +155,7 @@
       <div>
         <h3 class="entry-title">Bilkent LiRA Lab</h3>
         <div class="entry-tag">Robot Learning · Robot Data Generation</div>
-        <div class="entry-meta"><b>Jul 2026 – Present</b> · Working with <a href="https://oz-oguz.github.io/" target="_blank" rel="noreferrer">Ozgur S. Oguz</a></div>
+        <div class="entry-meta"><b>Jul 2026 – Present</b> · <span>Advised by <a href="https://oz-oguz.github.io/" target="_blank" rel="noreferrer">Ozgur S. Oguz</a></span></div>
         <div class="entry-desc">Physically reliable robot data generation from low-cost RGB videos.</div>
       </div>
     </div>

@@ -4,10 +4,7 @@
   function setTheme(theme) {
     root.dataset.theme = theme;
     if (!button) return;
-    const icon = button.querySelector('[data-theme-icon]');
     const label = button.querySelector('[data-theme-label]');
-    if (icon) icon.textContent = theme === 'dark' ? '◑' : '◐';
-    else button.textContent = theme === 'dark' ? '◑' : '◐';
     if (label) label.textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
     button.setAttribute('aria-pressed', String(theme === 'dark'));
     button.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
@@ -59,19 +56,51 @@
     });
   }));
 
+  // Match the full film to the same viewport breakpoint used on the project site.
+  const filmLink = document.querySelector('a[data-portrait]');
+  if (filmLink) {
+    const landscape = filmLink.href;
+    const portrait = window.matchMedia('(max-aspect-ratio: 4/5)');
+    const selectFilm = () => { filmLink.href = portrait.matches ? filmLink.dataset.portrait : landscape; };
+    selectFilm();
+    portrait.addEventListener('change', selectFilm);
+  }
+
   const videos = document.querySelectorAll('video[data-src]');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  function loadVideo(video) {
+  function loadVideo(video, userInitiated = false) {
     if (video.dataset.src) {
       video.src = video.dataset.src;
       delete video.dataset.src;
       video.load();
     }
-    if (!reducedMotion.matches && !document.hidden) video.play().catch(() => {});
+    if (userInitiated || (!reducedMotion.matches && !document.hidden && !video.dataset.paused)) {
+      video.play().catch(() => {});
+    }
   }
   videos.forEach(video => {
-    video.controls = true;
+    const toggle = video.parentElement.querySelector('.film-toggle');
+    video.controls = !toggle;
     video.muted = true;
+    if (!toggle) return;
+    const playLabel = toggle.getAttribute('aria-label');
+    const pauseLabel = playLabel.replace(/^Play /, 'Pause ');
+    const syncToggle = () => {
+      toggle.classList.toggle('is-playing', !video.paused);
+      toggle.setAttribute('aria-label', video.paused ? playLabel : pauseLabel);
+    };
+    video.addEventListener('play', syncToggle);
+    video.addEventListener('pause', syncToggle);
+    toggle.addEventListener('click', () => {
+      if (video.paused) {
+        delete video.dataset.paused;
+        loadVideo(video, true);
+      } else {
+        video.dataset.paused = 'true';
+        video.pause();
+      }
+    });
+    toggle.hidden = false;
   });
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => {
@@ -82,10 +111,14 @@
     }, { threshold: 0.12 });
     videos.forEach(video => observer.observe(video));
   } else {
-    videos.forEach(loadVideo);
+    videos.forEach(video => loadVideo(video));
   }
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) videos.forEach(video => video.pause());
+    else videos.forEach(video => {
+      const rect = video.getBoundingClientRect();
+      if (rect.bottom > 0 && rect.top < window.innerHeight) loadVideo(video);
+    });
   });
 
   const categoryLinks = document.querySelectorAll('.category-nav a');
